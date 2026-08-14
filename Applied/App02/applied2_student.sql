@@ -2,9 +2,9 @@
 Databases Applied 2
 applied2_student.sql
 
-student id:
-student name:
-last modified date:
+student id: hqin0023
+student name: Haoran Qin
+last modified date: 14-Aug-2026
 
 */
 
