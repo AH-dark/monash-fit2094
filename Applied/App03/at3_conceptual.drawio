@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" compressed="false" pages="2">
+<mxfile host="app.diagrams.net" compressed="false" pages="3">
   <diagram id="at3-keys" name="Entities and Keys">
     <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -59,6 +59,65 @@
           <mxGeometry x="55" y="790" width="280" height="195" as="geometry" />
         </mxCell>
         <mxCell id="payment" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;PAYMENT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;payment_no&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="492" y="790" width="280" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant-rental" value="arranges" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tenant" target="rental">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="owner-property" value="owns" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="owner" target="property">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="property-rental" value="is rented in" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="property" target="rental">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rental-damage" value="records" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rental" target="damage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="property-payment" value="is paid for by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="property" target="payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="damage-payment" value="is paid by" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERzeroToOne;startFill=0;endArrow=ERmandOne;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="damage" target="payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant-payment" value="makes" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tenant" target="payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="110" />
+              <mxPoint x="805" y="110" />
+              <mxPoint x="805" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="at3-final" name="Final Model">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="at3-final-title" value="Property Rental System Conceptual Model" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=28;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="75" y="20" width="677" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="at3-final-name" value="Haoran Qin" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="55" y="75" width="250" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;TENANT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;tenant_no&lt;/u&gt;&lt;br&gt;family_name&lt;br&gt;given_name&lt;br&gt;contact_street&lt;br&gt;contact_city&lt;br&gt;contact_state&lt;br&gt;contact_postcode&lt;br&gt;telephone_no&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="280" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="owner" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;OWNER&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;owner_no&lt;/u&gt;&lt;br&gt;owner_name&lt;br&gt;owner_contact_no&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="492" y="130" width="280" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="rental" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;RENTAL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;tenant_no&lt;/u&gt;&lt;br&gt;&lt;u&gt;property_no&lt;/u&gt;&lt;br&gt;lease_period&lt;br&gt;bond_amount&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="445" width="280" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="property" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;PROPERTY&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;property_no&lt;/u&gt;&lt;br&gt;property_address&lt;br&gt;property_value&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="492" y="445" width="280" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="damage" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;DAMAGE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;tenant_no&lt;/u&gt;&lt;br&gt;&lt;u&gt;property_no&lt;/u&gt;&lt;br&gt;&lt;u&gt;damage_date&lt;/u&gt;&lt;br&gt;&lt;u&gt;damage_type&lt;/u&gt;&lt;br&gt;repair_cost&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="790" width="280" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="&lt;table cellpadding=&quot;5&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;border-bottom:2px solid #000;text-align:center;font-weight:bold;font-size:16px;&quot;&gt;PAYMENT&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:48px;vertical-align:top;border-right:1px solid #000;&quot;&gt;KEY&lt;/td&gt;&lt;td style=&quot;vertical-align:top;line-height:1.35;&quot;&gt;&lt;u&gt;payment_no&lt;/u&gt;&lt;br&gt;payment_date&lt;br&gt;account_type&lt;br&gt;payment_amount&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
           <mxGeometry x="492" y="790" width="280" height="185" as="geometry" />
         </mxCell>
         <mxCell id="tenant-rental" value="arranges" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;orthogonalLoop=1;jettySize=auto;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tenant" target="rental">
