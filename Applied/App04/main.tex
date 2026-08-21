@@ -1,0 +1,92 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{parskip}
+\usepackage[T1]{fontenc}
+
+\title{Applied Task 4 -- Relational Algebra}
+\author{Haoran Qin}
+\date{Aug 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Relevant Relations}
+
+\begin{itemize}
+    \item \textbf{HOTEL} (\texttt{hotel\_no}, \texttt{hotel\_name}, \texttt{hotel\_city})
+    \item \textbf{ROOM} (\texttt{hotel\_no}, \texttt{room\_no}, \texttt{room\_type}, \texttt{room\_price})
+    \item \textbf{BOOKING} (\texttt{hotel\_no}, \texttt{room\_no}, \texttt{guest\_no}, \texttt{bdate\_from}, \texttt{bdate\_to})
+\end{itemize}
+
+\section{Relational Algebra}
+
+\begin{enumerate}
+
+    \item Find rooms with a booking that overlaps the required inclusive date range: \[
+        \begin{aligned}
+        B \leftarrow {} &
+        \pi(\text{hotel\_no}, \text{room\_no})
+        \Big(
+            \\
+            &\sigma(
+            \text{bdate\_from} \leq \text{'24/08/2026'}
+            \land
+            \text{bdate\_to} \geq \text{'22/08/2026'}
+            )
+            (\text{BOOKING})
+        \Big)
+        \end{aligned}
+    \]
+
+    \item Subtract those room keys from all room keys: \[
+    A \leftarrow
+    \pi(\text{hotel\_no}, \text{room\_no})(\text{ROOM})
+    -
+    B
+    \]
+
+    \item Add only the room and hotel attributes required in the result: \[
+    \begin{aligned}
+    \text{Result} \leftarrow
+    \pi(&\text{hotel\_no}, \text{hotel\_name},
+    \text{room\_no}, \text{room\_type})
+    \Big(
+    \\
+    &\pi(\text{hotel\_no}, \text{hotel\_name})(\text{HOTEL})
+    \\
+    &\bowtie
+    \Big(
+        A
+        \bowtie
+        \pi(\text{hotel\_no}, \text{room\_no}, \text{room\_type})(\text{ROOM})
+    \Big)
+    \Big)
+    \end{aligned}
+    \]
+
+\end{enumerate}
+
+\section{Why This Is Efficient}
+
+\begin{itemize}
+    \item The \texttt{BOOKING} relation is filtered first and immediately projected to only \texttt{hotel\_no} and \texttt{room\_no}.
+    \item The \texttt{GUEST} relation is not joined because it is not required.
+    \item The \texttt{HOTEL} relation is joined only after unavailable rooms have been removed.
+    \item Only attributes required for later operations or the final result are carried forward.
+\end{itemize}
+
+The overlap condition is
+
+\[
+\text{bdate\_from} \leq \text{'24/08/2026'}
+\land
+\text{bdate\_to} \geq \text{'22/08/2026'}
+\]
+
+so a room is excluded if any booking overlaps any date in the requested inclusive interval.
+
+\end{document}
