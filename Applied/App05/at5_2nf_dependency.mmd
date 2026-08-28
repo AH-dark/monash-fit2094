@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph A["DRUG_ASSIGNMENT"]
+        AK["PK: salesrep_id + drug_code"] --> AD["date_assigned"]
+    end
+
+    subgraph S["SALESPERSON"]
+        SID["PK: salesrep_id"]
+        MOBILE["AK: salesrep_mobile"]
+        SNAME["salesrep_name"]
+        BID["salesrep_branch_id"]
+        BNAME["salesrep_branch_name"]
+        SID <--> MOBILE
+        SID --> SNAME
+        SID --> BID
+        MOBILE --> SNAME
+        MOBILE --> BID
+        BID -->|transitive dependency| BNAME
+    end
+
+    subgraph D["DRUG"]
+        DCODE["PK: drug_code"] --> DNAME["drug_name"]
+    end
+
+    AK -. salesrep_id FK .-> SID
+    AK -. drug_code FK .-> DCODE
+
+    classDef key fill:#fff4ce,stroke:#333,stroke-width:1.5px,color:#111;
+    classDef attr fill:#f5f5f5,stroke:#666,color:#111;
+    class AK,SID,MOBILE,BID,DCODE key;
+    class AD,SNAME,BNAME,DNAME attr;

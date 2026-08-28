@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Haoran Qin}
+\fancyhead[R]{36606936}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{itemsep=1pt,topsep=2pt}
+
+\title{FIT2094 Applied Task 5}
+\author{Haoran QIn}
+\date{Aug 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+The two reports are examples of the same form, so only one normalisation is required. The repeating group contains the drugs currently assigned to each salesperson.
+
+\section{Unnormalised Form (UNF)}
+
+\begin{verbatim}
+SALESPERSON_DRUG_UNF(
+  salesrep_id,
+  salesrep_name,
+  salesrep_mobile,
+  salesrep_branch_id,
+  salesrep_branch_name,
+  {drug_code, drug_name, date_assigned}
+)
+\end{verbatim}
+
+\section{First Normal Form (1NF)}
+
+\begin{verbatim}
+SALESPERSON_DRUG(
+  salesrep_id,
+  drug_code,
+  salesrep_name,
+  salesrep_mobile,
+  salesrep_branch_id,
+  salesrep_branch_name,
+  drug_name,
+  date_assigned
+)
+\end{verbatim}
+
+\subsection{Candidate keys}
+
+\begin{itemize}
+  \item \texttt{(salesrep\_id, drug\_code)} -- selected primary key
+  \item \texttt{(salesrep\_mobile, drug\_code)} -- alternate candidate key
+\end{itemize}
+
+The second candidate key exists because mobile numbers are unique to a salesperson. \texttt{date\_assigned} is not part of a key because only the current assignment is stored.
+
+\subsection{Functional dependencies}
+
+\begin{align*}
+\texttt{salesrep\_id}
+  &\rightarrow \texttt{salesrep\_name, salesrep\_mobile,
+  salesrep\_branch\_id} \\
+\texttt{salesrep\_mobile}
+  &\rightarrow \texttt{salesrep\_id, salesrep\_name,
+  salesrep\_branch\_id} \\
+\texttt{salesrep\_branch\_id}
+  &\rightarrow \texttt{salesrep\_branch\_name} \\
+\texttt{drug\_code}
+  &\rightarrow \texttt{drug\_name} \\
+(\texttt{salesrep\_id},\texttt{drug\_code})
+  &\rightarrow \texttt{date\_assigned}
+\end{align*}
+
+\subsection{Partial dependencies}
+
+\begin{itemize}
+  \item Salesperson details depend only on \texttt{salesrep\_id}, or on the alternate identifier \texttt{salesrep\_mobile}.
+  \item \texttt{drug\_name} depends only on \texttt{drug\_code}.
+  \item \texttt{date\_assigned} depends on the whole selected primary key.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{at5_1nf_dependency.png}
+\caption{1NF dependency diagram. Both candidate keys fully determine
+\texttt{date\_assigned}.}
+\end{figure}
+
+\section{Second Normal Form (2NF)}
+
+The partial dependencies are removed by creating the following relations.
+
+\begin{verbatim}
+DRUG_ASSIGNMENT(
+  salesrep_id (PK, FK),
+  drug_code   (PK, FK),
+  date_assigned
+)
+
+SALESPERSON(
+  salesrep_id (PK),
+  salesrep_name,
+  salesrep_mobile (AK),
+  salesrep_branch_id,
+  salesrep_branch_name
+)
+
+DRUG(
+  drug_code (PK),
+  drug_name
+)
+\end{verbatim}
+
+\subsection{Transitive dependency}
+
+\[
+\texttt{salesrep\_id}
+\rightarrow \texttt{salesrep\_branch\_id}
+\rightarrow \texttt{salesrep\_branch\_name}
+\]
+
+The branch name depends on the branch ID rather than directly on the salesperson key. This dependency must be removed to reach 3NF.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{at5_2nf_dependency.png}
+\caption{2NF dependency diagram showing the remaining transitive dependency.}
+\end{figure}
+
+\section{Third Normal Form (3NF)}
+
+\begin{verbatim}
+BRANCH(
+  salesrep_branch_id (PK),
+  salesrep_branch_name
+)
+
+SALESPERSON(
+  salesrep_id (PK),
+  salesrep_name,
+  salesrep_mobile (AK),
+  salesrep_branch_id (FK)
+)
+
+DRUG(
+  drug_code (PK),
+  drug_name
+)
+
+DRUG_ASSIGNMENT(
+  salesrep_id (PK, FK),
+  drug_code   (PK, FK),
+  date_assigned
+)
+\end{verbatim}
+
+\subsection{Full dependencies in 3NF}
+
+\begin{align*}
+\texttt{salesrep\_branch\_id}
+  &\rightarrow \texttt{salesrep\_branch\_name} \\
+\texttt{salesrep\_id}
+  &\rightarrow \texttt{salesrep\_name, salesrep\_mobile,
+  salesrep\_branch\_id} \\
+\texttt{salesrep\_mobile}
+  &\rightarrow \texttt{salesrep\_id, salesrep\_name,
+  salesrep\_branch\_id} \\
+\texttt{drug\_code}
+  &\rightarrow \texttt{drug\_name} \\
+(\texttt{salesrep\_id},\texttt{drug\_code})
+  &\rightarrow \texttt{date\_assigned}
+\end{align*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.68\textheight,
+keepaspectratio]{at5_3nf_dependency.png}
+\caption{3NF dependency diagram. Every determinant shown is a candidate key
+of its relation.}
+\end{figure}
+
+\end{document}

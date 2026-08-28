@@ -1,0 +1,27 @@
+flowchart LR
+    CK1["Candidate Key 1<br/>salesrep_id + drug_code"]
+    CK2["Candidate Key 2<br/>salesrep_mobile + drug_code"]
+    DATE["date_assigned"]
+
+    SID["salesrep_id"]
+    MOBILE["salesrep_mobile"]
+    SNAME["salesrep_name"]
+    BID["salesrep_branch_id"]
+    BNAME["salesrep_branch_name"]
+    DCODE["drug_code"]
+    DNAME["drug_name"]
+
+    CK1 -->|full dependency| DATE
+    CK2 -->|full dependency| DATE
+    SID <-->|alternate identifiers| MOBILE
+    SID -->|partial dependency| SNAME
+    MOBILE -->|partial dependency| SNAME
+    SID -->|partial dependency| BID
+    MOBILE -->|partial dependency| BID
+    BID --> BNAME
+    DCODE -->|partial dependency| DNAME
+
+    classDef key fill:#fff4ce,stroke:#333,stroke-width:1.5px,color:#111;
+    classDef attr fill:#f5f5f5,stroke:#666,color:#111;
+    class CK1,CK2,SID,MOBILE,BID,DCODE key;
+    class DATE,SNAME,BNAME,DNAME attr;
