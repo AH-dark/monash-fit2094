@@ -1,0 +1,95 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D5834A87-5AC7-2DB8-07B7-E3444077A1C4" name="ORDERLINE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:01:26 UTC</createdTime>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="order_no" id="C2AC9B9D-5DA6-CA90-EF9E-2FA0998D4E6F">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:01:37 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to an order]]></commentInRDBMS>
+<generatorID>8ECA646F-763F-3E3A-630C-85E1068F20EC</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<referedAttribute>EA067780-9122-C0F6-AEA0-F87CB542B777</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="prod_no" id="6B207730-52D4-CDA3-F649-540437158599">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:01:58 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to a product]]></commentInRDBMS>
+<generatorID>6DBF4F5E-147C-C4BA-DDE6-3F0B0DFDAF95</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<referedAttribute>C024830B-39EC-BB25-B6C1-515B117C2320</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ol_qtyordered" id="78B5F511-8F45-1AB2-43CD-96441718B831">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:09:48 UTC</createdTime>
+<commentInRDBMS><![CDATA[Quantity of the product ordered]]></commentInRDBMS>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ol_lineprice" id="EAF76815-CE70-2ED8-05E6-47BCE1EA0372">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:09:59 UTC</createdTime>
+<commentInRDBMS><![CDATA[Total price of the order line]]></commentInRDBMS>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,8,2</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="720CDB99-1FC8-6AE8-B833-B3CF66E350A8" name="ORDERLINE PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:07:43 UTC</createdTime>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>C2AC9B9D-5DA6-CA90-EF9E-2FA0998D4E6F</attributeRef>
+<attributeRef>6B207730-52D4-CDA3-F649-540437158599</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

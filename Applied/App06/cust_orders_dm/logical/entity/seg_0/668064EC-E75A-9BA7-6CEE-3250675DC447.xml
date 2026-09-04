@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="668064EC-E75A-9BA7-6CEE-3250675DC447" name="ORDERS">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 07:51:46 UTC</createdTime>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="order_no" id="EA067780-9122-C0F6-AEA0-F87CB542B777">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 07:51:57 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to an order]]></commentInRDBMS>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<ownDataTypeParameters>,7,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="order_date" id="1F912E48-D7A7-C1C4-F9FC-1FAA322DA620">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 07:52:08 UTC</createdTime>
+<commentInRDBMS><![CDATA[Date on which the order was placed]]></commentInRDBMS>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cust_no" id="C1FEB9CE-E9D6-7664-506C-97FDF3C009E6">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 07:57:54 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to a customer]]></commentInRDBMS>
+<generatorID>DEDB7C2A-A86A-4BE9-6CFC-5F980A7A73C6</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<referedAttribute>B0ECEE10-243B-F60C-17C9-FD923CE7BDE3</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C4676B08-8939-B640-2614-6591EA455DC8" name="ORDERS PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 07:52:07 UTC</createdTime>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<engineerTo>
+<item key="4F2A9FB6-5D6F-44D6-DBC9-EA617B63E5ED" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>EA067780-9122-C0F6-AEA0-F87CB542B777</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
