@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="8AD7F0EC-C728-C08C-4891-31A061DD2A01" name="PRODUCT">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<generatorID>DBC66004-38E7-4028-8F06-6E0585450BB6</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="prod_no" id="51038C7C-8300-9E6D-7917-8B65191F9F3A">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to a product]]></commentInRDBMS>
+<generatorID>C024830B-39EC-BB25-B6C1-515B117C2320</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<ownDataTypeParameters>,7,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="prod_desc" id="0E197E15-73A1-881B-7477-DBF96A0CB495">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<commentInRDBMS><![CDATA[Description of the product]]></commentInRDBMS>
+<generatorID>E8327D01-60FB-FC33-843A-52FA4A4EABC1</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="prod_unitprice" id="2F461D06-E8BD-6F38-7D6D-C724CAC9E4AD">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<commentInRDBMS><![CDATA[Current unit price of the product]]></commentInRDBMS>
+<generatorID>CF287CD8-F9E8-D31B-C778-82F630E46C3B</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>7</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,7,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="pcat_id" id="0CB9EAE7-6C01-68E8-A20E-99A085DC416A">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique number assigned to a product category]]></commentInRDBMS>
+<generatorID>FB4250E3-AF57-F72A-1274-9B35CE7CC817</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9F2ED76E-3514-2FB2-3E58-B756EC8260A0" referredColumn="AB327EC1-8A0A-93F2-18B1-9773BC631EE4"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C41735A3-C03B-37E6-875C-F67D90B85DDB" name="PRODUCT_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<generatorID>15325B5E-6E41-5598-BE9D-5D85B6E5CC4D</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="51038C7C-8300-9E6D-7917-8B65191F9F3A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1F2E924E-8D72-FFCA-0A4B-B40F78492E03" name="PRODUCT_PROD_CATEGORY_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-04 08:18:05 UTC</createdTime>
+<generatorID>B9FF962E-79E9-13CA-7FDC-A4AE10742FD4</generatorID>
+<ownerDesignName>cust_orders_dm</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0CB9EAE7-6C01-68E8-A20E-99A085DC416A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
