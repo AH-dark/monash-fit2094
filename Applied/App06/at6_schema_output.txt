@@ -1,0 +1,315 @@
+SQL> 
+SQL> -- student id: 36606936
+SQL> -- student name: Haoran Qin
+SQL> 
+SQL> 
+SQL> DROP TABLE CUSTOMER CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 14 in command -
+DROP TABLE CUSTOMER CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE ORDERLINE CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 17 in command -
+DROP TABLE ORDERLINE CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE ORDERS CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 20 in command -
+DROP TABLE ORDERS CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE PROD_CATEGORY CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 23 in command -
+DROP TABLE PROD_CATEGORY CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE PRODUCT CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 26 in command -
+DROP TABLE PRODUCT CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> -- predefined type, no DDL - MDSYS.SDO_GEOMETRY
+SQL> 
+SQL> -- predefined type, no DDL - XMLTYPE
+SQL> 
+SQL> CREATE TABLE CUSTOMER 
+  2      ( 
+  3       cust_no      NUMBER (7)  NOT NULL , 
+  4       cust_name    VARCHAR2 (50)  NOT NULL , 
+  5       cust_address VARCHAR2 (50)  NOT NULL , 
+  6       cust_phone   CHAR (10) , 
+  7       cust_level   CHAR (1)  NOT NULL 
+  8      ) 
+  9  ;
+
+Table CUSTOMER created.
+
+SQL> 
+SQL> ALTER TABLE CUSTOMER 
+  2      ADD CONSTRAINT chk_custlevel 
+  3      CHECK (cust_level IN ('B', 'G', 'S')) 
+  4  ;
+
+Table CUSTOMER altered.
+
+SQL> 
+SQL> COMMENT ON COLUMN CUSTOMER.cust_no IS 'Unique number assigned to a customer' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN CUSTOMER.cust_name IS 'Full name of the customer' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN CUSTOMER.cust_address IS 'Address of the customer' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN CUSTOMER.cust_phone IS 'Contact phone number of the customer' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN CUSTOMER.cust_level IS 'Customer membership level' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE CUSTOMER 
+  2      ADD CONSTRAINT CUSTOMER_PK PRIMARY KEY ( cust_no ) ;
+
+Table CUSTOMER altered.
+
+SQL> 
+SQL> CREATE TABLE ORDERLINE 
+  2      ( 
+  3       order_no      NUMBER (7)  NOT NULL , 
+  4       prod_no       NUMBER (7)  NOT NULL , 
+  5       ol_qtyordered NUMBER (3)  NOT NULL , 
+  6       ol_lineprice  NUMBER (8,2)  NOT NULL 
+  7      ) 
+  8  ;
+
+Table ORDERLINE created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERLINE.order_no IS 'Unique number assigned to an order' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERLINE.prod_no IS 'Unique number assigned to a product' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERLINE.ol_qtyordered IS 'Quantity of the product ordered' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERLINE.ol_lineprice IS 'Total price of the order line' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE ORDERLINE 
+  2      ADD CONSTRAINT ORDERLINE_PK PRIMARY KEY ( order_no, prod_no ) ;
+
+Table ORDERLINE altered.
+
+SQL> 
+SQL> CREATE TABLE ORDERS 
+  2      ( 
+  3       order_no   NUMBER (7)  NOT NULL , 
+  4       order_date DATE  NOT NULL , 
+  5       cust_no    NUMBER (7)  NOT NULL 
+  6      ) 
+  7  ;
+
+Table ORDERS created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERS.order_no IS 'Unique number assigned to an order' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERS.order_date IS 'Date on which the order was placed' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN ORDERS.cust_no IS 'Unique number assigned to a customer' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE ORDERS 
+  2      ADD CONSTRAINT ORDERS_PK PRIMARY KEY ( order_no ) ;
+
+Table ORDERS altered.
+
+SQL> 
+SQL> CREATE TABLE PROD_CATEGORY 
+  2      ( 
+  3       pcat_id   NUMBER (4)  NOT NULL , 
+  4       pcat_name VARCHAR2 (50)  NOT NULL 
+  5      ) 
+  6  ;
+
+Table PROD_CATEGORY created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PROD_CATEGORY.pcat_id IS 'Unique number assigned to a product category' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PROD_CATEGORY.pcat_name IS 'Name of the product category' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE PROD_CATEGORY 
+  2      ADD CONSTRAINT PROD_CATEGORY_PK PRIMARY KEY ( pcat_id ) ;
+
+Table PROD_CATEGORY altered.
+
+SQL> 
+SQL> CREATE TABLE PRODUCT 
+  2      ( 
+  3       prod_no        NUMBER (7)  NOT NULL , 
+  4       prod_desc      VARCHAR2 (50)  NOT NULL , 
+  5       prod_unitprice NUMBER (7,2)  NOT NULL , 
+  6       pcat_id        NUMBER (4)  NOT NULL 
+  7      ) 
+  8  ;
+
+Table PRODUCT created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PRODUCT.prod_no IS 'Unique number assigned to a product' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PRODUCT.prod_desc IS 'Description of the product' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PRODUCT.prod_unitprice IS 'Current unit price of the product' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN PRODUCT.pcat_id IS 'Unique number assigned to a product category' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE PRODUCT 
+  2      ADD CONSTRAINT PRODUCT_PK PRIMARY KEY ( prod_no ) ;
+
+Table PRODUCT altered.
+
+SQL> 
+SQL> ALTER TABLE ORDERLINE 
+  2      ADD CONSTRAINT ORDERLINE_ORDERS_FK FOREIGN KEY 
+  3      ( 
+  4       order_no
+  5      ) 
+  6      REFERENCES ORDERS 
+  7      ( 
+  8       order_no
+  9      ) 
+ 10  ;
+
+Table ORDERLINE altered.
+
+SQL> 
+SQL> ALTER TABLE ORDERLINE 
+  2      ADD CONSTRAINT ORDERLINE_PRODUCT_FK FOREIGN KEY 
+  3      ( 
+  4       prod_no
+  5      ) 
+  6      REFERENCES PRODUCT 
+  7      ( 
+  8       prod_no
+  9      ) 
+ 10  ;
+
+Table ORDERLINE altered.
+
+SQL> 
+SQL> ALTER TABLE ORDERS 
+  2      ADD CONSTRAINT ORDERS_CUSTOMER_FK FOREIGN KEY 
+  3      ( 
+  4       cust_no
+  5      ) 
+  6      REFERENCES CUSTOMER 
+  7      ( 
+  8       cust_no
+  9      ) 
+ 10  ;
+
+Table ORDERS altered.
+
+SQL> 
+SQL> ALTER TABLE PRODUCT 
+  2      ADD CONSTRAINT PRODUCT_PROD_CATEGORY_FK FOREIGN KEY 
+  3      ( 
+  4       pcat_id
+  5      ) 
+  6      REFERENCES PROD_CATEGORY 
+  7      ( 
+  8       pcat_id
+  9      ) 
+ 10  ;
+
+Table PRODUCT altered.
+
+SQL> 
+SQL> SPOOL off
