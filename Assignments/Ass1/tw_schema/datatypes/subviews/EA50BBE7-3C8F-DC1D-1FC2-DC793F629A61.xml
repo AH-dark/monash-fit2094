@@ -1,7 +1,7 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
 <Diagram class="oracle.dbtools.crest.swingui.datatypes.DPVDataTypes" id="EA50BBE7-3C8F-DC1D-1FC2-DC793F629A61">
-<createdBy>ahdark</createdBy>
-<modifiedBy>ahdark</modifiedBy>
+<createdBy>Haoran Qin</createdBy>
+<modifiedBy>Haoran Qin</modifiedBy>
 <createdTime>2026-09-11 08:14:57 UTC</createdTime>
 <autoRoute>false</autoRoute>
 <boxInbox>true</boxInbox>
@@ -13,6 +13,9 @@
 <diagramColor>-1</diagramColor>
 <display>false</display>
 <notation>1</notation>
+<propertyMap>
+<property name="Student ID" value="36606936"/>
+</propertyMap>
 <objectViews>
 <OView class="oracle.dbtools.crest.swingui.datatypes.TVStructuredType" oid="47E390DE-0671-C4B1-8428-0F45CBEE18F8" otype="StructuredType" vid="AB634A44-A639-F5D8-7B4A-028EFD81E722">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>

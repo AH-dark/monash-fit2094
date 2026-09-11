@@ -28,7 +28,7 @@
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="driver_training_completion_date" id="727EC83B-9E51-FA47-4ECD-CEBAB13F54A0">
+<Attribute name="completion_date" id="727EC83B-9E51-FA47-4ECD-CEBAB13F54A0">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 08:36:28 UTC</createdTime>
 <commentInRDBMS><![CDATA[Date on which the driver successfully completed the training module.]]></commentInRDBMS>

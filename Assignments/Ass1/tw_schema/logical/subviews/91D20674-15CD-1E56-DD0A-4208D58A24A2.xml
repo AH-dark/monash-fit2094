@@ -55,7 +55,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="CE77900A-A094-5684-B088-FD47B88AD369" otype="Entity" vid="4E3BCBD5-E730-9609-1F0B-52B723CE2578">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="189" y="361" width="147" height="59"/>
+<bounds x="65" y="422" width="147" height="59"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="E4CFC141-97EC-F2DC-E4A7-77CD81126B92" otype="Entity" vid="12759C29-DE14-52A5-AD1D-227C5AB21861">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
@@ -63,7 +63,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="F15E771B-7AED-142E-8190-2A593240C4C7" otype="Entity" vid="A7798781-AB84-4477-DCE2-E222ACA52067">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="161" y="219" width="134" height="67"/>
+<bounds x="161" y="219" width="150" height="120"/>
 </OView>
 </objectViews>
 <connectors>
@@ -73,19 +73,19 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="267" y="183" width="65" height="30"/>
+<labelBounds x="295" y="183" width="65" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
 <targetLabel class="oracle.dbtools.crest.model.design.Label">
 <site>2</site>
-<labelBounds x="381" y="158" width="91" height="30"/>
+<labelBounds x="391" y="158" width="91" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="267" y="219"/>
-<point x="381" y="122"/>
+<point x="289" y="219"/>
+<point x="391" y="122"/>
 </points>
 </Connector>
 <Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="1B26959A-7AB6-72AB-D1CF-36B4FC0CADEA" otype="Relation" vid_source="6E938936-FCF6-B827-C8B2-52DF30683EB5" vid_target="82301711-CBEE-3DE3-22BE-AEAEF137AB0C">
@@ -115,18 +115,18 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="283" y="521" width="75" height="30"/>
+<labelBounds x="255" y="521" width="75" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
 <targetLabel class="oracle.dbtools.crest.model.design.Label">
 <site>2</site>
-<labelBounds x="283" y="464" width="99" height="30"/>
+<labelBounds x="171" y="517" width="99" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="283" y="557"/>
+<point x="255" y="557"/>
 <point x="270" y="420"/>
 </points>
 </Connector>
@@ -286,19 +286,19 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="242" y="322" width="49" height="30"/>
+<labelBounds x="186" y="375" width="49" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
 <targetLabel class="oracle.dbtools.crest.model.design.Label">
 <site>2</site>
-<labelBounds x="242" y="325" width="18" height="30"/>
+<labelBounds x="186" y="386" width="18" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="242" y="286"/>
-<point x="242" y="361"/>
+<point x="242" y="339"/>
+<point x="186" y="422"/>
 </points>
 </Connector>
 <Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="FF59D7E3-6EB9-380B-CEE3-1A81C5C043C6" otype="Relation" vid_source="A7798781-AB84-4477-DCE2-E222ACA52067" vid_target="82301711-CBEE-3DE3-22BE-AEAEF137AB0C">
@@ -307,19 +307,19 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="305" y="235" width="44" height="30"/>
+<labelBounds x="321" y="261" width="44" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
 <targetLabel class="oracle.dbtools.crest.model.design.Label">
 <site>2</site>
-<labelBounds x="377" y="268" width="70" height="30"/>
+<labelBounds x="377" y="294" width="70" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="295" y="265"/>
-<point x="429" y="265"/>
+<point x="311" y="291"/>
+<point x="453" y="291"/>
 </points>
 </Connector>
 </connectors>

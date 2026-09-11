@@ -20,7 +20,7 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="driver_training_completion_date" id="0BB7FD6B-4268-7AF0-8F20-15CF0F712D56">
+<Column name="completion_date" id="0BB7FD6B-4268-7AF0-8F20-15CF0F712D56">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Date on which the driver successfully completed the training module.]]></commentInRDBMS>

@@ -30,13 +30,12 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
+<checkConstraint>
+<implementationDef dbType="Oracle Database 12c" definition="trip_num_passengers &gt;= 1
+"/>
+</checkConstraint>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>1</beginValue>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="trip_intended_pickup_datetime" id="2BE709D9-DCDA-CA1B-857E-8DE2D15E771D">
 <createdBy>ahdark</createdBy>
