@@ -103,6 +103,22 @@ alter table salesrep_drug
       references drug ( drug_code );
 
 
+/*
+ * Add unique constraint
+ */
+
+alter table salesrep add constraint salesrep_mobile_uk unique ( slsrep_mobile );
+
+
+/*
+ * Add check constraint
+ */
+
+alter table drug
+   add constraint drug_pbs_ck check ( drug_pbs in ( 'Y',
+                                                    'N' ) );
+
+
 SPOOL OFF
 
 SET ECHO OFF
