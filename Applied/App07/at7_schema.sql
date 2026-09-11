@@ -13,9 +13,9 @@ SPOOL at7_schema_output.txt
  * Drop existing tables
  */
 
-drop table salesrep_drug cascade constraints purge;
-drop table salesrep cascade constraints purge;
-drop table drug cascade constraints purge;
+drop table if exists salesrep_drug cascade constraints purge;
+drop table if exists salesrep cascade constraints purge;
+drop table if exists drug cascade constraints purge;
 
 
 /*
