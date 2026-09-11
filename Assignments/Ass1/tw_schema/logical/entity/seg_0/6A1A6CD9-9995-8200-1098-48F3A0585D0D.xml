@@ -1,0 +1,61 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="6A1A6CD9-9995-8200-1098-48F3A0585D0D" name="LANGUAGE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:35:02 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="language_code" id="F4F6278D-6E89-02CC-40F6-1BCEEE958B63">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:35:06 UTC</createdTime>
+<commentInRDBMS><![CDATA[ISO 639-1 two-character code uniquely identifying a language.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>2,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="language_name" id="482592F0-103C-FC35-BAA7-6FC185BFC788">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:35:14 UTC</createdTime>
+<commentInRDBMS><![CDATA[Name of the language represented by the ISO 639-1 code.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="5949498A-0DC0-6A19-EE45-C9F5F504AD1D" name="LANGUAGE PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:35:13 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>F4F6278D-6E89-02CC-40F6-1BCEEE958B63</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

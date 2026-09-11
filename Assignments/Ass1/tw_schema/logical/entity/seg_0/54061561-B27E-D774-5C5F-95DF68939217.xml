@@ -1,0 +1,59 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="54061561-B27E-D774-5C5F-95DF68939217" name="DRIVER_TRAINING">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:35:57 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="driver_training_id" id="59044295-B2AB-1152-5F52-D5E8015E5800">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:36:02 UTC</createdTime>
+<commentInRDBMS><![CDATA[Surrogate identifier uniquely identifying a recorded driver training completion.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="driver_training_completion_date" id="727EC83B-9E51-FA47-4ECD-CEBAB13F54A0">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:36:28 UTC</createdTime>
+<commentInRDBMS><![CDATA[Date on which the driver successfully completed the training module.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="00F329E4-03C0-5698-BFB2-6E5C9D20458A" name="DRIVER_TRAINING PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:36:12 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>59044295-B2AB-1152-5F52-D5E8015E5800</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

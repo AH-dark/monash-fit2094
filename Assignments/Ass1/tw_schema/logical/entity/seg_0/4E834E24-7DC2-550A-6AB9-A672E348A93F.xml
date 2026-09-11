@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="4E834E24-7DC2-550A-6AB9-A672E348A93F" name="TRIP">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:38:20 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="trip_id" id="A4065E3D-0555-22DC-0236-947A12D86BAB">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:38:25 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a booked TW trip.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trip_num_passengers" id="AB76C08F-70ED-A80B-0194-54259B2080EA">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:38:50 UTC</createdTime>
+<commentInRDBMS><![CDATA[Number of passengers requiring transport for the trip.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<constraintName>ck_trip_num_passengers</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+</rangeDef>
+</listOfRanges>
+</Attribute>
+<Attribute name="trip_intended_pickup_datetime" id="F1B59456-303B-31DB-D248-5206D42AC1C4">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:39:22 UTC</createdTime>
+<commentInRDBMS><![CDATA[Intended date and time at which the trip is to begin.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trip_actual_pickup_datetime" id="EBC22C92-C021-25DA-5350-5D2A252B807A">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:39:33 UTC</createdTime>
+<commentInRDBMS><![CDATA[Actual date and time at which passengers were picked up.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trip_intended_dropoff_datetime" id="19B7D0B0-C397-88C1-59F4-E23AA9C88100">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:39:43 UTC</createdTime>
+<commentInRDBMS><![CDATA[Intended date and time at which the trip is projected to finish.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trip_actual_dropoff_datetime" id="61E177C4-F0A6-4612-6A25-A755D095613D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:39:58 UTC</createdTime>
+<commentInRDBMS><![CDATA[Actual date and time at which passengers were dropped off.]]></commentInRDBMS>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="66F5FD51-0E24-18ED-6ED8-DB01B3D8CE2C" name="TRIP PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:38:34 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>A4065E3D-0555-22DC-0236-947A12D86BAB</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
