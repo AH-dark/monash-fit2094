@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="tw_schema" id="9EA9596C-00A3-7AC2-2001-4F2B962D8271" version="3.5">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:14:57 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>9EA9596C-00A3-7AC2-2001-4F2B962D8271</designId>
+</OSDM_Design>
