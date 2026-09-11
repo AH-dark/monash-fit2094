@@ -98,11 +98,17 @@
 ]]></commentInRDBMS>
 <generatorID>1BA815C7-4E08-DAE1-D38D-0A0C4FCD7E8E</generatorID>
 <ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_driver_training_count</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

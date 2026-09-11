@@ -53,11 +53,18 @@
 <commentInRDBMS><![CDATA[Duration of the training module in days.]]></commentInRDBMS>
 <generatorID>848514C5-CD26-AAB0-5756-1576CBFCF721</generatorID>
 <ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_training_duration_days</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>5</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="training_expiry_months" id="B2D6E3E2-8F58-0679-CEAC-E8529B0A40D7">
 <createdBy>ahdark</createdBy>
@@ -65,12 +72,18 @@
 <commentInRDBMS><![CDATA[Expiry period of the training module in months; null when the module does not expire.]]></commentInRDBMS>
 <generatorID>B266D199-8609-002E-B63F-441AC0B25A26</generatorID>
 <ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_training_expiry_months</constraintName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

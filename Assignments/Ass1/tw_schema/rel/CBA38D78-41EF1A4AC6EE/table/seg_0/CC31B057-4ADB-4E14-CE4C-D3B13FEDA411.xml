@@ -47,7 +47,7 @@
 <ownDataTypeParameters>50,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="country_code" id="BCD47E7F-C124-F334-172D-69EFBF3F9997">
+<Column name="official_country_code" id="BCD47E7F-C124-F334-172D-69EFBF3F9997">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Three-letter CGF code uniquely identifying a competing country.]]></commentInRDBMS>

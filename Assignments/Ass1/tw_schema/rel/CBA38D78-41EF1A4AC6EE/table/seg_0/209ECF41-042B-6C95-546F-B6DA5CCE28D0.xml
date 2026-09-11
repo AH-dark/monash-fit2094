@@ -40,11 +40,17 @@
 <commentInRDBMS><![CDATA[Current vehicle odometer reading.]]></commentInRDBMS>
 <generatorID>830803CD-B7F7-CF47-BD54-74CEB31F3FCE</generatorID>
 <ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_vehicle_odometer</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="vehicle_capacity" id="234E777E-BFF5-58A1-6BCD-6C41D6DE157E">
 <createdBy>ahdark</createdBy>
@@ -52,11 +58,17 @@
 <commentInRDBMS><![CDATA[Maximum number of passengers the vehicle can transport.]]></commentInRDBMS>
 <generatorID>D08B46DC-0FA0-1C8E-50CF-94FA4D93DBB9</generatorID>
 <ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_vehicle_capacity</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

@@ -34,7 +34,7 @@
 <autoIncrementCycle>false</autoIncrementCycle>
 <listOfRanges>
 <rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
+<beginValue>1</beginValue>
 </rangeDef>
 </listOfRanges>
 </Column>
@@ -88,7 +88,7 @@
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="official_id" id="5F259B7D-494E-0630-10E3-011A01A65AFE">
+<Column name="trip_official_id" id="5F259B7D-494E-0630-10E3-011A01A65AFE">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
@@ -105,7 +105,7 @@
 <colAssociation fkAssociation="6E1706A5-6A1E-0EEF-481D-6BC98BC2CB49" referredColumn="3EC96DAA-D9C2-04CB-E6CF-40E7EEDA2D0A"/>
 </associations>
 </Column>
-<Column name="language_code" id="C0AB4B42-F584-9C03-27F2-B4E48320EBEE">
+<Column name="trip_language_code" id="C0AB4B42-F584-9C03-27F2-B4E48320EBEE">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[ISO 639-1 two-character code uniquely identifying a language.]]></commentInRDBMS>
@@ -122,7 +122,7 @@
 <colAssociation fkAssociation="94CB3B05-3CB1-3736-0BE0-B039AE2C32DD" referredColumn="3C210F0B-EB69-C500-7928-7D697613F7D3"/>
 </associations>
 </Column>
-<Column name="dropoff_location_id" id="262B2AEC-926F-B4DC-E261-DCAD8A6C00A7">
+<Column name="trip_dropoff_location_id" id="262B2AEC-926F-B4DC-E261-DCAD8A6C00A7">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Unique identifier assigned to a pickup or drop-off location.]]></commentInRDBMS>
@@ -138,7 +138,7 @@
 <colAssociation fkAssociation="4CD9E512-EE64-54D4-550B-376B9E4DC11C" referredColumn="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132"/>
 </associations>
 </Column>
-<Column name="pickup_location_id" id="3EF05161-D5A2-4751-33AC-B00AE3B4678B">
+<Column name="trip_pickup_location_id" id="3EF05161-D5A2-4751-33AC-B00AE3B4678B">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Unique identifier assigned to a pickup or drop-off location.]]></commentInRDBMS>
@@ -154,7 +154,7 @@
 <colAssociation fkAssociation="2930E485-D318-1A84-0164-15E90EB939F8" referredColumn="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132"/>
 </associations>
 </Column>
-<Column name="vehicle_vin" id="C2466B78-370C-2182-DE81-0B6A21996489">
+<Column name="trip_vehicle_vin" id="C2466B78-370C-2182-DE81-0B6A21996489">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Seventeen-character vehicle identification number uniquely identifying a TW vehicle.]]></commentInRDBMS>
@@ -171,7 +171,7 @@
 <colAssociation fkAssociation="7B7983F8-C1AE-DE74-2F0E-25E6C474AD7B" referredColumn="EEEA43F8-32C6-C6A8-D0E8-3EDEAF76BCB8"/>
 </associations>
 </Column>
-<Column name="driver_id" id="F62D99FE-7526-1FEB-A78F-FC9FFD25C93F">
+<Column name="trip_driver_id" id="F62D99FE-7526-1FEB-A78F-FC9FFD25C93F">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
@@ -246,7 +246,7 @@
 <colUsage columnID="5F259B7D-494E-0630-10E3-011A01A65AFE"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="8F18CA7F-02AD-D508-F7E0-103CB63A28CC" name="TRIP_LOCATION_FKv1">
+<ind_PK_UK id="8F18CA7F-02AD-D508-F7E0-103CB63A28CC" name="TRIP_LOCATION_FKv2">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 09:25:13 UTC</createdTime>
 <generatorID>9592A8A0-90B6-B8CA-8BA7-09F4478F2DC9</generatorID>
