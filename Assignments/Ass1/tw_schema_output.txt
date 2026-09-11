@@ -1,0 +1,809 @@
+SQL> 
+SQL> --student id: 36606936
+SQL> --student name: Haoran Qin
+SQL> 
+SQL> 
+SQL> DROP TABLE COUNTRY CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 14 in command -
+DROP TABLE COUNTRY CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE DRIVER CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 17 in command -
+DROP TABLE DRIVER CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE DRIVER_LANGUAGE CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 20 in command -
+DROP TABLE DRIVER_LANGUAGE CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE DRIVER_TRAINING CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 23 in command -
+DROP TABLE DRIVER_TRAINING CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE LANGUAGE CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 26 in command -
+DROP TABLE LANGUAGE CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE LOCATION CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 29 in command -
+DROP TABLE LOCATION CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE OFFICIAL CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 32 in command -
+DROP TABLE OFFICIAL CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE TRAINING CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 35 in command -
+DROP TABLE TRAINING CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE TRIP CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 38 in command -
+DROP TABLE TRIP CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> DROP TABLE VEHICLE CASCADE CONSTRAINTS 
+  2  ;
+
+Error starting at line : 41 in command -
+DROP TABLE VEHICLE CASCADE CONSTRAINTS
+Error report -
+ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+SQL> 
+SQL> -- predefined type, no DDL - MDSYS.SDO_GEOMETRY
+SQL> 
+SQL> -- predefined type, no DDL - XMLTYPE
+SQL> 
+SQL> CREATE TABLE COUNTRY 
+  2      ( 
+  3       country_code CHAR (3)  NOT NULL , 
+  4       country_name VARCHAR2 (60)  NOT NULL 
+  5      ) 
+  6  ;
+
+Table COUNTRY created.
+
+SQL> 
+SQL> COMMENT ON COLUMN COUNTRY.country_code IS 'Three-letter CGF code uniquely identifying a competing country.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN COUNTRY.country_name IS 'Name of the competing country.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE COUNTRY 
+  2      ADD CONSTRAINT COUNTRY_PK PRIMARY KEY ( country_code ) ;
+
+Table COUNTRY altered.
+
+SQL> 
+SQL> CREATE TABLE DRIVER 
+  2      ( 
+  3       driver_id             VARCHAR2 (10)  NOT NULL , 
+  4       driver_first_name     VARCHAR2 (50)  NOT NULL , 
+  5       driver_last_name      VARCHAR2 (50)  NOT NULL , 
+  6       driver_licence_no     CHAR (16)  NOT NULL , 
+  7       driver_dob            DATE  NOT NULL , 
+  8       driver_suspended      CHAR (1) DEFAULT 'N'  NOT NULL , 
+  9       driver_training_count INTEGER  NOT NULL 
+ 10      ) 
+ 11  ;
+
+Table DRIVER created.
+
+SQL> 
+SQL> ALTER TABLE DRIVER 
+  2      ADD CONSTRAINT ck_driver_suspended 
+  3      CHECK (driver_suspended IN ('N', 'Y')) 
+  4  ;
+
+Table DRIVER altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER 
+  2      ADD CONSTRAINT ck_driver_training_count 
+  3      CHECK (driver_training_count >= 1) 
+  4  ;
+
+Table DRIVER altered.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_id IS 'Unique identifier assigned to a TW driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_first_name IS 'First name of the driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_last_name IS 'Last name of the driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_licence_no IS 'Sixteen-character UK driving licence number held by the driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_dob IS 'Date of birth of the driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_suspended IS 'Indicates whether the driver is currently suspended from driving TW vehicles.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER.driver_training_count IS 'Total number of training module completions recorded for the driver since employment by TW.
+  2  ' 
+  3  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE DRIVER 
+  2      ADD CONSTRAINT DRIVER_PK PRIMARY KEY ( driver_id ) ;
+
+Table DRIVER altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER 
+  2      ADD CONSTRAINT DRIVER_driver_licence_no_UN UNIQUE ( driver_licence_no ) ;
+
+Table DRIVER altered.
+
+SQL> 
+SQL> CREATE TABLE DRIVER_LANGUAGE 
+  2      ( 
+  3       driver_id     VARCHAR2 (10)  NOT NULL , 
+  4       language_code CHAR (2)  NOT NULL 
+  5      ) 
+  6  ;
+
+Table DRIVER_LANGUAGE created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_LANGUAGE.driver_id IS 'Unique identifier assigned to a TW driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_LANGUAGE.language_code IS 'ISO 639-1 two-character code uniquely identifying a language.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_LANGUAGE 
+  2      ADD CONSTRAINT DRIVER_LANGUAGE_PK PRIMARY KEY ( driver_id, language_code ) ;
+
+Table DRIVER_LANGUAGE altered.
+
+SQL> 
+SQL> CREATE TABLE DRIVER_TRAINING 
+  2      ( 
+  3       driver_training_id INTEGER  NOT NULL , 
+  4       completion_date    DATE  NOT NULL , 
+  5       driver_id          VARCHAR2 (10)  NOT NULL , 
+  6       training_code      VARCHAR2 (10)  NOT NULL 
+  7      ) 
+  8  ;
+
+Table DRIVER_TRAINING created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_TRAINING.driver_training_id IS 'Surrogate identifier uniquely identifying a recorded driver training completion.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_TRAINING.completion_date IS 'Date on which the driver successfully completed the training module.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_TRAINING.driver_id IS 'Unique identifier assigned to a TW driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN DRIVER_TRAINING.training_code IS 'Code uniquely identifying a TW driver training module.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_TRAINING 
+  2      ADD CONSTRAINT DRIVER_TRAINING_PK PRIMARY KEY ( driver_training_id ) ;
+
+Table DRIVER_TRAINING altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_TRAINING 
+  2      ADD CONSTRAINT DRIVER_TRAINING_UN UNIQUE ( driver_id , training_code , completion_date ) ;
+
+Table DRIVER_TRAINING altered.
+
+SQL> 
+SQL> CREATE TABLE LANGUAGE 
+  2      ( 
+  3       language_code CHAR (2)  NOT NULL , 
+  4       language_name VARCHAR2 (50)  NOT NULL 
+  5      ) 
+  6  ;
+
+Table LANGUAGE created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LANGUAGE.language_code IS 'ISO 639-1 two-character code uniquely identifying a language.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LANGUAGE.language_name IS 'Name of the language represented by the ISO 639-1 code.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE LANGUAGE 
+  2      ADD CONSTRAINT LANGUAGE_PK PRIMARY KEY ( language_code ) ;
+
+Table LANGUAGE altered.
+
+SQL> 
+SQL> CREATE TABLE LOCATION 
+  2      ( 
+  3       location_id      INTEGER  NOT NULL , 
+  4       location_name    VARCHAR2 (100)  NOT NULL , 
+  5       location_type    VARCHAR2 (50)  NOT NULL , 
+  6       location_address VARCHAR2 (255)  NOT NULL 
+  7      ) 
+  8  ;
+
+Table LOCATION created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LOCATION.location_id IS 'Unique identifier assigned to a pickup or drop-off location.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LOCATION.location_name IS 'Name of the location.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LOCATION.location_type IS 'Type or category of the location.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN LOCATION.location_address IS 'Complete address of the location stored as a single value.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE LOCATION 
+  2      ADD CONSTRAINT LOCATION_PK PRIMARY KEY ( location_id ) ;
+
+Table LOCATION altered.
+
+SQL> 
+SQL> CREATE TABLE OFFICIAL 
+  2      ( 
+  3       official_id           VARCHAR2 (10)  NOT NULL , 
+  4       official_name         VARCHAR2 (100)  NOT NULL , 
+  5       official_role         VARCHAR2 (50)  NOT NULL , 
+  6       official_country_code CHAR (3)  NOT NULL , 
+  7       official_chef_id      VARCHAR2 (10)  NOT NULL 
+  8      ) 
+  9  ;
+
+Table OFFICIAL created.
+
+SQL> 
+SQL> COMMENT ON COLUMN OFFICIAL.official_id IS 'Unique identification number assigned to a registered games official.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN OFFICIAL.official_name IS 'Name of the registered games official.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN OFFICIAL.official_role IS 'Role performed by the official within their country''s delegation.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN OFFICIAL.official_country_code IS 'Three-letter CGF code uniquely identifying a competing country.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN OFFICIAL.official_chef_id IS 'Unique identification number assigned to a registered games official.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE OFFICIAL 
+  2      ADD CONSTRAINT OFFICIAL_PK PRIMARY KEY ( official_id ) ;
+
+Table OFFICIAL altered.
+
+SQL> 
+SQL> CREATE TABLE TRAINING 
+  2      ( 
+  3       training_code          VARCHAR2 (10)  NOT NULL , 
+  4       training_name          VARCHAR2 (100)  NOT NULL , 
+  5       training_description   VARCHAR2 (255)  NOT NULL , 
+  6       training_duration_days INTEGER  NOT NULL , 
+  7       training_expiry_months INTEGER 
+  8      ) 
+  9  ;
+
+Table TRAINING created.
+
+SQL> 
+SQL> ALTER TABLE TRAINING 
+  2      ADD CONSTRAINT ck_training_duration_days 
+  3      CHECK (training_duration_days BETWEEN 1 AND 5) 
+  4  ;
+
+Table TRAINING altered.
+
+SQL> 
+SQL> ALTER TABLE TRAINING 
+  2      ADD CONSTRAINT ck_training_expiry_months 
+  3      CHECK (training_expiry_months >= 1) 
+  4  ;
+
+Table TRAINING altered.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRAINING.training_code IS 'Code uniquely identifying a TW driver training module.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRAINING.training_name IS 'Name of the training module.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRAINING.training_description IS 'Description of the training module.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRAINING.training_duration_days IS 'Duration of the training module in days.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRAINING.training_expiry_months IS 'Expiry period of the training module in months; null when the module does not expire.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE TRAINING 
+  2      ADD CONSTRAINT TRAINING_PK PRIMARY KEY ( training_code ) ;
+
+Table TRAINING altered.
+
+SQL> 
+SQL> CREATE TABLE TRIP 
+  2      ( 
+  3       trip_id                        INTEGER  NOT NULL , 
+  4       trip_num_passengers            INTEGER  NOT NULL , 
+  5       trip_intended_pickup_datetime  DATE  NOT NULL , 
+  6       trip_actual_pickup_datetime    DATE , 
+  7       trip_intended_dropoff_datetime DATE  NOT NULL , 
+  8       trip_actual_dropoff_datetime   DATE , 
+  9       trip_official_id               VARCHAR2 (10)  NOT NULL , 
+ 10       trip_language_code             CHAR (2)  NOT NULL , 
+ 11       trip_dropoff_location_id       INTEGER  NOT NULL , 
+ 12       trip_pickup_location_id        INTEGER  NOT NULL , 
+ 13       trip_vehicle_vin               CHAR (17)  NOT NULL , 
+ 14       trip_driver_id                 VARCHAR2 (10)  NOT NULL 
+ 15      ) 
+ 16  ;
+
+Table TRIP created.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT ck_trip_num_passengers 
+  3      CHECK (trip_num_passengers >= 1) 
+  4  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_id IS 'Unique identifier assigned to a booked TW trip.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_num_passengers IS 'Number of passengers requiring transport for the trip.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_intended_pickup_datetime IS 'Intended date and time at which the trip is to begin.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_actual_pickup_datetime IS 'Actual date and time at which passengers were picked up.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_intended_dropoff_datetime IS 'Intended date and time at which the trip is projected to finish.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_actual_dropoff_datetime IS 'Actual date and time at which passengers were dropped off.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_official_id IS 'Unique identification number assigned to a registered games official.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_language_code IS 'ISO 639-1 two-character code uniquely identifying a language.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_dropoff_location_id IS 'Unique identifier assigned to a pickup or drop-off location.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_pickup_location_id IS 'Unique identifier assigned to a pickup or drop-off location.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_vehicle_vin IS 'Seventeen-character vehicle identification number uniquely identifying a TW vehicle.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN TRIP.trip_driver_id IS 'Unique identifier assigned to a TW driver.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_PK PRIMARY KEY ( trip_id ) ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> CREATE TABLE VEHICLE 
+  2      ( 
+  3       vehicle_vin      CHAR (17)  NOT NULL , 
+  4       vehicle_rego     CHAR (7)  NOT NULL , 
+  5       vehicle_odometer INTEGER  NOT NULL , 
+  6       vehicle_capacity INTEGER  NOT NULL 
+  7      ) 
+  8  ;
+
+Table VEHICLE created.
+
+SQL> 
+SQL> ALTER TABLE VEHICLE 
+  2      ADD CONSTRAINT ck_vehicle_odometer 
+  3      CHECK (vehicle_odometer >= 0) 
+  4  ;
+
+Table VEHICLE altered.
+
+SQL> 
+SQL> ALTER TABLE VEHICLE 
+  2      ADD CONSTRAINT ck_vehicle_capacity 
+  3      CHECK (vehicle_capacity >= 1) 
+  4  ;
+
+Table VEHICLE altered.
+
+SQL> 
+SQL> COMMENT ON COLUMN VEHICLE.vehicle_vin IS 'Seventeen-character vehicle identification number uniquely identifying a TW vehicle.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN VEHICLE.vehicle_rego IS 'Current registration plate of the vehicle.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN VEHICLE.vehicle_odometer IS 'Current vehicle odometer reading.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> COMMENT ON COLUMN VEHICLE.vehicle_capacity IS 'Maximum number of passengers the vehicle can transport.' 
+  2  ;
+
+Comment created.
+
+SQL> 
+SQL> ALTER TABLE VEHICLE 
+  2      ADD CONSTRAINT VEHICLE_PK PRIMARY KEY ( vehicle_vin ) ;
+
+Table VEHICLE altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_LANGUAGE 
+  2      ADD CONSTRAINT DRIVER_LANGUAGE_DRIVER_FK FOREIGN KEY 
+  3      ( 
+  4       driver_id
+  5      ) 
+  6      REFERENCES DRIVER 
+  7      ( 
+  8       driver_id
+  9      ) 
+ 10      ON DELETE CASCADE 
+ 11  ;
+
+Table DRIVER_LANGUAGE altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_LANGUAGE 
+  2      ADD CONSTRAINT DRIVER_LANGUAGE_LANGUAGE_FK FOREIGN KEY 
+  3      ( 
+  4       language_code
+  5      ) 
+  6      REFERENCES LANGUAGE 
+  7      ( 
+  8       language_code
+  9      ) 
+ 10  ;
+
+Table DRIVER_LANGUAGE altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_TRAINING 
+  2      ADD CONSTRAINT DRIVER_TRAINING_DRIVER_FK FOREIGN KEY 
+  3      ( 
+  4       driver_id
+  5      ) 
+  6      REFERENCES DRIVER 
+  7      ( 
+  8       driver_id
+  9      ) 
+ 10      ON DELETE CASCADE 
+ 11  ;
+
+Table DRIVER_TRAINING altered.
+
+SQL> 
+SQL> ALTER TABLE DRIVER_TRAINING 
+  2      ADD CONSTRAINT DRIVER_TRAINING_TRAINING_FK FOREIGN KEY 
+  3      ( 
+  4       training_code
+  5      ) 
+  6      REFERENCES TRAINING 
+  7      ( 
+  8       training_code
+  9      ) 
+ 10  ;
+
+Table DRIVER_TRAINING altered.
+
+SQL> 
+SQL> ALTER TABLE OFFICIAL 
+  2      ADD CONSTRAINT OFFICIAL_COUNTRY_FK FOREIGN KEY 
+  3      ( 
+  4       official_country_code
+  5      ) 
+  6      REFERENCES COUNTRY 
+  7      ( 
+  8       country_code
+  9      ) 
+ 10  ;
+
+Table OFFICIAL altered.
+
+SQL> 
+SQL> ALTER TABLE OFFICIAL 
+  2      ADD CONSTRAINT OFFICIAL_OFFICIAL_FK FOREIGN KEY 
+  3      ( 
+  4       official_chef_id
+  5      ) 
+  6      REFERENCES OFFICIAL 
+  7      ( 
+  8       official_id
+  9      ) 
+ 10  ;
+
+Table OFFICIAL altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_DRIVER_FK FOREIGN KEY 
+  3      ( 
+  4       trip_driver_id
+  5      ) 
+  6      REFERENCES DRIVER 
+  7      ( 
+  8       driver_id
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_LANGUAGE_FK FOREIGN KEY 
+  3      ( 
+  4       trip_language_code
+  5      ) 
+  6      REFERENCES LANGUAGE 
+  7      ( 
+  8       language_code
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_LOCATION_FK FOREIGN KEY 
+  3      ( 
+  4       trip_pickup_location_id
+  5      ) 
+  6      REFERENCES LOCATION 
+  7      ( 
+  8       location_id
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_LOCATION_FKv1 FOREIGN KEY 
+  3      ( 
+  4       trip_dropoff_location_id
+  5      ) 
+  6      REFERENCES LOCATION 
+  7      ( 
+  8       location_id
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_OFFICIAL_FK FOREIGN KEY 
+  3      ( 
+  4       trip_official_id
+  5      ) 
+  6      REFERENCES OFFICIAL 
+  7      ( 
+  8       official_id
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> ALTER TABLE TRIP 
+  2      ADD CONSTRAINT TRIP_VEHICLE_FK FOREIGN KEY 
+  3      ( 
+  4       trip_vehicle_vin
+  5      ) 
+  6      REFERENCES VEHICLE 
+  7      ( 
+  8       vehicle_vin
+  9      ) 
+ 10  ;
+
+Table TRIP altered.
+
+SQL> 
+SQL> 
+SQL> SPOOL off
