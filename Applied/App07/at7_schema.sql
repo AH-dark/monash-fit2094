@@ -1,7 +1,7 @@
 /*
  * FIT2094 Applied Task 7
  * File: at7_schema.sql
- * Description: Initial database schema for Applied Task 7.
+ * Description: Database schema for Applied Task 7.
  */
 
    SET ECHO ON
@@ -76,6 +76,31 @@ comment on column drug.drug_name is
 
 comment on column drug.drug_pbs is
    'PBS status of the drug';
+
+
+/*
+ * Add primary key constraints
+ */
+
+alter table salesrep add constraint salesrep_pk primary key ( slsrep_id );
+
+alter table drug add constraint drug_pk primary key ( drug_code );
+
+alter table salesrep_drug add constraint salesrep_drug_pk primary key ( drug_code,
+                                                                        slsrep_id );
+
+
+/*
+ * Add foreign key constraints
+ */
+
+alter table salesrep_drug
+   add constraint salesrep_drug_salesrep_fk foreign key ( slsrep_id )
+      references salesrep ( slsrep_id );
+
+alter table salesrep_drug
+   add constraint salesrep_drug_drug_fk foreign key ( drug_code )
+      references drug ( drug_code );
 
 
 SPOOL OFF
