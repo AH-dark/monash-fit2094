@@ -1,0 +1,188 @@
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Drop existing tables
+SQL> */
+SQL> 
+SQL> drop table if exists salesrep_drug cascade constraints purge;
+
+Error starting at line : 16 in command -
+drop table if exists salesrep_drug cascade constraints purge
+Error report -
+ORA-00933: SQL command not properly ended
+Help: https://docs.oracle.com/error-help/db/ora-00933/
+SQL> drop table if exists salesrep cascade constraints purge;
+
+Error starting at line : 17 in command -
+drop table if exists salesrep cascade constraints purge
+Error report -
+ORA-00933: SQL command not properly ended
+Help: https://docs.oracle.com/error-help/db/ora-00933/
+SQL> drop table if exists drug cascade constraints purge;
+
+Error starting at line : 18 in command -
+drop table if exists drug cascade constraints purge
+Error report -
+ORA-00933: SQL command not properly ended
+Help: https://docs.oracle.com/error-help/db/ora-00933/
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Create SALESREP table
+SQL> */
+SQL> 
+SQL> create table salesrep (
+  2     slsrep_id     number(3) not null,
+  3     slsrep_name   varchar2(50) not null,
+  4     slsrep_mobile char(10) not null
+  5  );
+
+Table SALESREP created.
+
+SQL> 
+SQL> comment on column salesrep.slsrep_id is
+  2     'unique identifier for a sales representative';
+
+Comment created.
+
+SQL> 
+SQL> comment on column salesrep.slsrep_name is
+  2     'name of the sales representative';
+
+Comment created.
+
+SQL> 
+SQL> comment on column salesrep.slsrep_mobile is
+  2     'mobile phone number of the sales representative';
+
+Comment created.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Create SALESREP_DRUG table
+SQL> */
+SQL> 
+SQL> create table salesrep_drug (
+  2     drug_code        char(6) not null,
+  3     slsrep_id        number(3) not null,
+  4     sd_date_assigned date not null
+  5  );
+
+Table SALESREP_DRUG created.
+
+SQL> 
+SQL> comment on column salesrep_drug.drug_code is
+  2     'code of the drug assigned to the sales representative';
+
+Comment created.
+
+SQL> 
+SQL> comment on column salesrep_drug.slsrep_id is
+  2     'identifier of the sales representative assigned to the drug';
+
+Comment created.
+
+SQL> 
+SQL> comment on column salesrep_drug.sd_date_assigned is
+  2     'date on which the drug was assigned to the sales representative';
+
+Comment created.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Create DRUG table
+SQL> */
+SQL> 
+SQL> create table drug (
+  2     drug_code char(6) not null,
+  3     drug_name varchar2(50) not null,
+  4     drug_pbs  char(1) not null
+  5  );
+
+Table DRUG created.
+
+SQL> 
+SQL> comment on column drug.drug_code is
+  2     'unique code identifying a drug';
+
+Comment created.
+
+SQL> 
+SQL> comment on column drug.drug_name is
+  2     'name of the drug';
+
+Comment created.
+
+SQL> 
+SQL> comment on column drug.drug_pbs is
+  2     'PBS status of the drug';
+
+Comment created.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Add primary key constraints
+SQL> */
+SQL> 
+SQL> alter table salesrep add constraint salesrep_pk primary key ( slsrep_id );
+
+Table SALESREP altered.
+
+SQL> 
+SQL> alter table drug add constraint drug_pk primary key ( drug_code );
+
+Table DRUG altered.
+
+SQL> 
+SQL> alter table salesrep_drug add constraint salesrep_drug_pk primary key ( drug_code,
+  2                                                                          slsrep_id );
+
+Table SALESREP_DRUG altered.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Add foreign key constraints
+SQL> */
+SQL> 
+SQL> alter table salesrep_drug
+  2     add constraint salesrep_drug_salesrep_fk foreign key ( slsrep_id )
+  3        references salesrep ( slsrep_id );
+
+Table SALESREP_DRUG altered.
+
+SQL> 
+SQL> alter table salesrep_drug
+  2     add constraint salesrep_drug_drug_fk foreign key ( drug_code )
+  3        references drug ( drug_code );
+
+Table SALESREP_DRUG altered.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Add unique constraint
+SQL> */
+SQL> 
+SQL> alter table salesrep add constraint salesrep_mobile_uk unique ( slsrep_mobile );
+
+Table SALESREP altered.
+
+SQL> 
+SQL> 
+SQL> /*
+SQL> * Add check constraint
+SQL> */
+SQL> 
+SQL> alter table drug
+  2     add constraint drug_pbs_ck check ( drug_pbs in ( 'Y',
+  3                                                      'N' ) );
+
+Table DRUG altered.
+
+SQL> 
+SQL> 
+SQL> SPOOL OFF
