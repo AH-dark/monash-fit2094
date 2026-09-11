@@ -4,7 +4,7 @@
 <createdTime>2026-09-11 08:21:55 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -21,7 +21,7 @@
 <commentInRDBMS><![CDATA[Seventeen-character vehicle identification number uniquely identifying a TW vehicle.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -35,7 +35,7 @@
 <commentInRDBMS><![CDATA[Current registration plate of the vehicle.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -49,12 +49,18 @@
 <commentInRDBMS><![CDATA[Current vehicle odometer reading.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
+<constraintName>ck_vehicle_odometer</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+</rangeDef>
+</listOfRanges>
 </Attribute>
 <Attribute name="vehicle_capacity" id="D08B46DC-0FA0-1C8E-50CF-94FA4D93DBB9">
 <createdBy>ahdark</createdBy>
@@ -62,12 +68,18 @@
 <commentInRDBMS><![CDATA[Maximum number of passengers the vehicle can transport.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
+<constraintName>ck_vehicle_capacity</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
@@ -75,8 +87,9 @@
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 08:22:06 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

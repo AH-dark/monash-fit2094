@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="2930E485-D318-1A84-0164-15E90EB939F8" containerWithKeyObject="89EA5B5E-A70B-6157-EBC5-ECAC64F5037F" localFKIndex="B6792BD0-6032-149E-6086-7F589A7DB83C" name="TRIP_LOCATION_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>E995CB1E-7C63-B719-F00E-FCCD538D872E</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<referredTableLongName>LOCATION</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>FBFB4914-8314-6DFD-1B24-D545D3B575D6</referredTableID>
+<keyObject>10D27E5C-8725-2691-E826-5302A9F18E4D</keyObject>
+<referredKeyID>10D27E5C-8725-2691-E826-5302A9F18E4D</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>location_id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

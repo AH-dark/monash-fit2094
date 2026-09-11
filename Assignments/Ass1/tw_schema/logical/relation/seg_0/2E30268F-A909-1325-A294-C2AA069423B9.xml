@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="language_driver_language" directorySegmentName="seg_0" id="2E30268F-A909-1325-A294-C2AA069423B9">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:50:37 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>5949498A-0DC0-6A19-EE45-C9F5F504AD1D</sourcePk>
+<identifying>true</identifying>
+<nameOnSource>is spoken by</nameOnSource>
+<nameOnTarget>records language</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6A1A6CD9-9995-8200-1098-48F3A0585D0D</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>CE77900A-A094-5684-B088-FD47B88AD369</targetEntity>
+<transferable>true</transferable>
+</Relation>

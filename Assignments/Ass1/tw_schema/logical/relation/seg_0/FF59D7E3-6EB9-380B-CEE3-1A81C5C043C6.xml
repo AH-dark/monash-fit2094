@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="driver_trip" directorySegmentName="seg_0" id="FF59D7E3-6EB9-380B-CEE3-1A81C5C043C6">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:10:09 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>7452E304-6920-1CFB-458E-78E579377668</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>drives</nameOnSource>
+<nameOnTarget>is driven by</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>F15E771B-7AED-142E-8190-2A593240C4C7</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4E834E24-7DC2-550A-6AB9-A672E348A93F</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

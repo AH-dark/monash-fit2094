@@ -1,0 +1,121 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="CC31B057-4ADB-4E14-CE4C-D3B13FEDA411" name="OFFICIAL">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>B843D5D0-C748-6546-05E2-692237DBC191</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="official_id" id="3EC96DAA-D9C2-04CB-E6CF-40E7EEDA2D0A">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
+<generatorID>1408062B-EA1B-567F-0FA7-53167DF3BAA2</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="official_name" id="55B2BD98-20A1-3C25-6EDF-D53C828EE55D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Name of the registered games official.]]></commentInRDBMS>
+<generatorID>0655848E-821B-163A-A823-35CF8F8DBE79</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="official_role" id="398A7A08-F617-B8AA-F9AF-634B07E0C0A0">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Role performed by the official within their country's delegation.]]></commentInRDBMS>
+<generatorID>D9CBAC0E-919F-A35E-4A3B-99CB8ABF0C0F</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="country_code" id="BCD47E7F-C124-F334-172D-69EFBF3F9997">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Three-letter CGF code uniquely identifying a competing country.]]></commentInRDBMS>
+<generatorID>DD732FBD-C7D0-D056-FDA6-EAA8F3457D25</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>3</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9980DF45-A35D-880F-7B2E-60AF2E93CD4F" referredColumn="50828962-24FD-6E02-D24F-13E3C0C4049C"/>
+</associations>
+</Column>
+<Column name="official_chef_id" id="3A4FC7B8-2DDA-2825-65B3-3A0C96F84111">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
+<generatorID>ED834F49-7B08-88D4-2509-B22B42F61438</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="3431A967-41FB-DC0C-3757-E25C8550019A" referredColumn="3EC96DAA-D9C2-04CB-E6CF-40E7EEDA2D0A"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9A2E03B6-7154-453B-244D-0A20ABFF9AD3" name="OFFICIAL_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>7C3CE8DC-F17F-13AB-0C00-FA25C1B4D836</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3EC96DAA-D9C2-04CB-E6CF-40E7EEDA2D0A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FF798845-5055-8060-81A2-B249894EF742" name="OFFICIAL_COUNTRY_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>56C7506B-0BE1-7CF9-6328-AB4548B93658</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BCD47E7F-C124-F334-172D-69EFBF3F9997"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="820073D7-256E-5FC9-922B-5884A94015DB" name="OFFICIAL_OFFICIAL_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>5C77FFAC-8990-4CA5-1378-651DFD6ECC66</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3A4FC7B8-2DDA-2825-65B3-3A0C96F84111"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

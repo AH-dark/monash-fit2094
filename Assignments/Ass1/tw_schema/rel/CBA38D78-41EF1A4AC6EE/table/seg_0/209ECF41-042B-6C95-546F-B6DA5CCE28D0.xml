@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="209ECF41-042B-6C95-546F-B6DA5CCE28D0" name="VEHICLE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>B5F4827F-F4F8-0D35-84AD-C5EAC268CD5E</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="vehicle_vin" id="EEEA43F8-32C6-C6A8-D0E8-3EDEAF76BCB8">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Seventeen-character vehicle identification number uniquely identifying a TW vehicle.]]></commentInRDBMS>
+<generatorID>05D41A9A-A87A-7F9E-63D7-41D373D418D2</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>17</dataTypeSize>
+<ownDataTypeParameters>17,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="vehicle_rego" id="CC330621-A2D5-50A9-6217-0588C5B0ABCA">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Current registration plate of the vehicle.]]></commentInRDBMS>
+<generatorID>9522B85B-747F-21C4-E94A-CCC0983ED9DC</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="vehicle_odometer" id="114E43A1-1542-B2B0-3145-E60FAB94BEDE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Current vehicle odometer reading.]]></commentInRDBMS>
+<generatorID>830803CD-B7F7-CF47-BD54-74CEB31F3FCE</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="vehicle_capacity" id="234E777E-BFF5-58A1-6BCD-6C41D6DE157E">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Maximum number of passengers the vehicle can transport.]]></commentInRDBMS>
+<generatorID>D08B46DC-0FA0-1C8E-50CF-94FA4D93DBB9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="621562D1-F387-DB3C-B3EA-6F2E690E544A" name="VEHICLE_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>B1DB70E1-638C-EF32-86BA-65D5906E70C5</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EEEA43F8-32C6-C6A8-D0E8-3EDEAF76BCB8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

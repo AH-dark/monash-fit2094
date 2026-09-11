@@ -1,0 +1,272 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="89EA5B5E-A70B-6157-EBC5-ECAC64F5037F" name="TRIP">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>4E834E24-7DC2-550A-6AB9-A672E348A93F</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="trip_id" id="42183EA2-0097-3133-1D03-C954C4DCD77D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a booked TW trip.]]></commentInRDBMS>
+<generatorID>A4065E3D-0555-22DC-0236-947A12D86BAB</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trip_num_passengers" id="89166955-AA9A-CA09-F906-AFC4A2B2A8EB">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Number of passengers requiring transport for the trip.]]></commentInRDBMS>
+<generatorID>AB76C08F-70ED-A80B-0194-54259B2080EA</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_trip_num_passengers</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="trip_intended_pickup_datetime" id="2BE709D9-DCDA-CA1B-857E-8DE2D15E771D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Intended date and time at which the trip is to begin.]]></commentInRDBMS>
+<generatorID>F1B59456-303B-31DB-D248-5206D42AC1C4</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trip_actual_pickup_datetime" id="3E43E6C4-A923-9312-07B9-7438848735A0">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Actual date and time at which passengers were picked up.]]></commentInRDBMS>
+<generatorID>EBC22C92-C021-25DA-5350-5D2A252B807A</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trip_intended_dropoff_datetime" id="A2F97992-DFE4-211B-97A7-12BD4D883044">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Intended date and time at which the trip is projected to finish.]]></commentInRDBMS>
+<generatorID>19B7D0B0-C397-88C1-59F4-E23AA9C88100</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trip_actual_dropoff_datetime" id="2FDC11B0-DAF9-8EFD-43AF-7672D6C84AFB">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Actual date and time at which passengers were dropped off.]]></commentInRDBMS>
+<generatorID>61E177C4-F0A6-4612-6A25-A755D095613D</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT008</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="official_id" id="5F259B7D-494E-0630-10E3-011A01A65AFE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
+<generatorID>BBDBA12B-83DC-6055-A028-67074059E4F0</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6E1706A5-6A1E-0EEF-481D-6BC98BC2CB49" referredColumn="3EC96DAA-D9C2-04CB-E6CF-40E7EEDA2D0A"/>
+</associations>
+</Column>
+<Column name="language_code" id="C0AB4B42-F584-9C03-27F2-B4E48320EBEE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[ISO 639-1 two-character code uniquely identifying a language.]]></commentInRDBMS>
+<generatorID>AF4FCEA1-A484-0D89-F7FD-65BB8BD9CF5E</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="94CB3B05-3CB1-3736-0BE0-B039AE2C32DD" referredColumn="3C210F0B-EB69-C500-7928-7D697613F7D3"/>
+</associations>
+</Column>
+<Column name="dropoff_location_id" id="262B2AEC-926F-B4DC-E261-DCAD8A6C00A7">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a pickup or drop-off location.]]></commentInRDBMS>
+<generatorID>2FC4A825-6D94-7745-CB1F-A6BA9379E303</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4CD9E512-EE64-54D4-550B-376B9E4DC11C" referredColumn="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132"/>
+</associations>
+</Column>
+<Column name="pickup_location_id" id="3EF05161-D5A2-4751-33AC-B00AE3B4678B">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a pickup or drop-off location.]]></commentInRDBMS>
+<generatorID>7A4C6728-ABD1-88AE-9431-3B311FAE8CD7</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="2930E485-D318-1A84-0164-15E90EB939F8" referredColumn="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132"/>
+</associations>
+</Column>
+<Column name="vehicle_vin" id="C2466B78-370C-2182-DE81-0B6A21996489">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Seventeen-character vehicle identification number uniquely identifying a TW vehicle.]]></commentInRDBMS>
+<generatorID>E085FF66-A245-394A-0825-B8249A1C5DDF</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>17</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="7B7983F8-C1AE-DE74-2F0E-25E6C474AD7B" referredColumn="EEEA43F8-32C6-C6A8-D0E8-3EDEAF76BCB8"/>
+</associations>
+</Column>
+<Column name="driver_id" id="F62D99FE-7526-1FEB-A78F-FC9FFD25C93F">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
+<generatorID>DF1ECAA8-C3CF-7972-A64C-DC5A1217DAD9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4B9BD37C-7726-57AE-D6D0-2391153E1B82" referredColumn="9DC70A2A-2903-E8D8-A9C9-A57F3E540393"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2DBD58E9-2C5A-B350-BD5B-67B68A0D8DC0" name="TRIP_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>66F5FD51-0E24-18ED-6ED8-DB01B3D8CE2C</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="42183EA2-0097-3133-1D03-C954C4DCD77D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C15E3BF4-3838-7323-AF9D-90F6F1E5EABA" name="TRIP_DRIVER_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>FF59D7E3-6EB9-380B-CEE3-1A81C5C043C6</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F62D99FE-7526-1FEB-A78F-FC9FFD25C93F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B6792BD0-6032-149E-6086-7F589A7DB83C" name="TRIP_LOCATION_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>E995CB1E-7C63-B719-F00E-FCCD538D872E</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3EF05161-D5A2-4751-33AC-B00AE3B4678B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E0F2E1E6-D280-E080-807F-B6886A6D4674" name="TRIP_LANGUAGE_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>1B26959A-7AB6-72AB-D1CF-36B4FC0CADEA</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C0AB4B42-F584-9C03-27F2-B4E48320EBEE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="ECBDBFE0-CEE1-47A5-5CD9-1F3355A03699" name="TRIP_OFFICIAL_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>846A7D18-3609-77EB-3666-BE5B6E8D7CEC</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5F259B7D-494E-0630-10E3-011A01A65AFE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8F18CA7F-02AD-D508-F7E0-103CB63A28CC" name="TRIP_LOCATION_FKv1">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>9592A8A0-90B6-B8CA-8BA7-09F4478F2DC9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="262B2AEC-926F-B4DC-E261-DCAD8A6C00A7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F514B16A-C4CB-77BE-0313-9E571DD5AED9" name="TRIP_VEHICLE_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>33B97406-501D-49EE-871C-F4DADFFD70F1</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C2466B78-370C-2182-DE81-0B6A21996489"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

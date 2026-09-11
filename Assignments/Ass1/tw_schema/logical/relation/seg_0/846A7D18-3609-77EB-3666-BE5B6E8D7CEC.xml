@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="official_trip" directorySegmentName="seg_0" id="846A7D18-3609-77EB-3666-BE5B6E8D7CEC">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:56:31 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>7C3CE8DC-F17F-13AB-0C00-FA25C1B4D836</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>books</nameOnSource>
+<nameOnTarget> </nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>B843D5D0-C748-6546-05E2-692237DBC191</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4E834E24-7DC2-550A-6AB9-A672E348A93F</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

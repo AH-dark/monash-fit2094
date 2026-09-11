@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="country_official" directorySegmentName="seg_0" id="56C7506B-0BE1-7CF9-6328-AB4548B93658">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:45:15 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>FAA7F008-757C-AA8E-9AAC-8C1E74220B8D</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>has</nameOnSource>
+<nameOnTarget>represents</nameOnTarget>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>985B5594-D91D-CADA-0721-E0FC23AC8555</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>B843D5D0-C748-6546-05E2-692237DBC191</targetEntity>
+<transferable>true</transferable>
+</Relation>

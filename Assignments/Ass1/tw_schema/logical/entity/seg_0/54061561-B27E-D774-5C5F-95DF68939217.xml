@@ -4,7 +4,7 @@
 <createdTime>2026-09-11 08:35:57 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -21,7 +21,7 @@
 <commentInRDBMS><![CDATA[Surrogate identifier uniquely identifying a recorded driver training completion.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -34,11 +34,43 @@
 <commentInRDBMS><![CDATA[Date on which the driver successfully completed the training module.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="driver_id" id="1100BCC2-5A36-CB36-43FB-4FCBFFF17E86">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:54:57 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
+<generatorID>0AF67CA3-AA1E-9FF7-2F87-4264F3BEDFCE</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
+</engineerTo>
+<referedAttribute>CBEE47FD-9C82-810E-8090-AF6F59ACC020</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="training_code" id="AB9FC310-70DD-2F3B-96BA-E3B146C4AFA2">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:08:10 UTC</createdTime>
+<commentInRDBMS><![CDATA[Code uniquely identifying a TW driver training module.]]></commentInRDBMS>
+<generatorID>C1D268C8-0AFD-8B2D-1AA2-AA8A76652459</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
+</engineerTo>
+<referedAttribute>1C3EA902-D86C-A9EC-461E-EBA2CAB65598</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
@@ -48,11 +80,25 @@
 <createdTime>2026-09-11 08:36:12 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
 <attributeRef>59044295-B2AB-1152-5F52-D5E8015E5800</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="680A9914-4517-8BC1-D7DD-44C9DEEC26AF" name="DRIVER_TRAINING_NK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:22:31 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
+</engineerTo>
+<newElementsIDs>1100BCC2-5A36-CB36-43FB-4FCBFFF17E86,AB9FC310-70DD-2F3B-96BA-E3B146C4AFA2,727EC83B-9E51-FA47-4ECD-CEBAB13F54A0</newElementsIDs>
+<usedAttributes>
+<attributeRef>1100BCC2-5A36-CB36-43FB-4FCBFFF17E86</attributeRef>
+<attributeRef>AB9FC310-70DD-2F3B-96BA-E3B146C4AFA2</attributeRef>
+<attributeRef>727EC83B-9E51-FA47-4ECD-CEBAB13F54A0</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

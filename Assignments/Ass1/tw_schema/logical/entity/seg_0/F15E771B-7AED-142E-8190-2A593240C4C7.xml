@@ -4,7 +4,7 @@
 <createdTime>2026-09-11 08:23:25 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -21,7 +21,7 @@
 <commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -35,7 +35,7 @@
 <commentInRDBMS><![CDATA[First name of the driver.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -49,7 +49,7 @@
 <commentInRDBMS><![CDATA[Last name of the driver.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -63,7 +63,7 @@
 <commentInRDBMS><![CDATA[Sixteen-character UK driving licence number held by the driver.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -77,7 +77,7 @@
 <commentInRDBMS><![CDATA[Date of birth of the driver.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -90,7 +90,7 @@
 <commentInRDBMS><![CDATA[Indicates whether the driver is currently suspended from driving TW vehicles.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <constraintName>ck_driver_suspended</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
@@ -111,12 +111,18 @@
 ]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
+<constraintName>ck_driver_training_count</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
@@ -124,22 +130,27 @@
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 08:23:43 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
 <attributeRef>CBEE47FD-9C82-810E-8090-AF6F59ACC020</attributeRef>
 </usedAttributes>
 </identifier>
-<identifier id="EA1873CB-3AF6-A8C8-C1BD-9B1C7364CE15" name="uidx_driver_licence_no">
+<identifier id="473453F6-03AB-46E4-1BFB-F96DE2714B72" name="UIDX DRIVER LICENSE NO">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:24:49 UTC</createdTime>
+<createdTime>2026-09-11 08:52:28 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="false"/>
 </engineerTo>
 <newElementsIDs>1AA770FF-9869-86DC-DAA1-8E3A5F3F35F8</newElementsIDs>
+<usedAttributes>
+<attributeRef>1AA770FF-9869-86DC-DAA1-8E3A5F3F35F8</attributeRef>
+</usedAttributes>
 </identifier>
 </identifiers>
 </Entity>

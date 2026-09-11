@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="official_chef_de_mission" directorySegmentName="seg_0" id="5C77FFAC-8990-4CA5-1378-651DFD6ECC66">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:11:07 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<targetPk>7C3CE8DC-F17F-13AB-0C00-FA25C1B4D836</targetPk>
+<identifying>false</identifying>
+<nameOnSource>is chef de mission for</nameOnSource>
+<nameOnTarget>has chef de mission</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>B843D5D0-C748-6546-05E2-692237DBC191</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>B843D5D0-C748-6546-05E2-692237DBC191</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

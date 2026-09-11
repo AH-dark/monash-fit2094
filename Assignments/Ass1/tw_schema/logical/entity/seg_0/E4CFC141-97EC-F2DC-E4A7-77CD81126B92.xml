@@ -1,10 +1,10 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="45A2EFAB-3EA7-EB19-6029-7D434D90DEA4" name="TRAINING">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E4CFC141-97EC-F2DC-E4A7-77CD81126B92" name="TRAINING">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:31:07 UTC</createdTime>
+<createdTime>2026-09-11 09:06:36 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -15,13 +15,13 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="training_code" id="5E0A15E3-FEC3-A1D2-00B6-221CAC1212B4">
+<Attribute name="training_code" id="1C3EA902-D86C-A9EC-461E-EBA2CAB65598">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:31:30 UTC</createdTime>
+<createdTime>2026-09-11 09:07:02 UTC</createdTime>
 <commentInRDBMS><![CDATA[Code uniquely identifying a TW driver training module.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -29,13 +29,13 @@
 <dataTypeSize>10</dataTypeSize>
 <ownDataTypeParameters>10,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="training_name" id="9E5F75D8-8BB0-0504-1248-CD62755C1E97">
+<Attribute name="training_name" id="4EE1E809-1FC4-9AD8-5D57-83A6A08482D9">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:31:41 UTC</createdTime>
+<createdTime>2026-09-11 09:07:14 UTC</createdTime>
 <commentInRDBMS><![CDATA[Name of the training module.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -43,13 +43,13 @@
 <dataTypeSize>100</dataTypeSize>
 <ownDataTypeParameters>100,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="training_description" id="5884FE25-657B-0449-C4BA-2042D7921E66">
+<Attribute name="training_description" id="7FBA2ED3-821A-1987-18D5-8A1416C395A4">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:31:58 UTC</createdTime>
+<createdTime>2026-09-11 09:07:29 UTC</createdTime>
 <commentInRDBMS><![CDATA[Description of the training module.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -57,16 +57,15 @@
 <dataTypeSize>255</dataTypeSize>
 <ownDataTypeParameters>255,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="training_duration_days" id="D9DF01E6-7215-10A6-0248-DC31BA9D9C6D">
+<Attribute name="training_duration_days" id="848514C5-CD26-AAB0-5756-1576CBFCF721">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:32:17 UTC</createdTime>
+<createdTime>2026-09-11 09:07:41 UTC</createdTime>
 <commentInRDBMS><![CDATA[Duration of the training module in days.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
-<constraintName>ck_training_duration</constraintName>
-<nullsAllowed>true</nullsAllowed>
+<constraintName>ck_training_duration_days</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
@@ -78,32 +77,39 @@
 </rangeDef>
 </listOfRanges>
 </Attribute>
-<Attribute name="training_expiry_months" id="373419B1-F929-E1BA-D49A-44A0FC4BEA6D">
+<Attribute name="training_expiry_months" id="B266D199-8609-002E-B63F-441AC0B25A26">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:34:37 UTC</createdTime>
+<createdTime>2026-09-11 09:07:52 UTC</createdTime>
 <commentInRDBMS><![CDATA[Expiry period of the training module in months; null when the module does not expire.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
+<constraintName>ck_training_expiry_months</constraintName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT011</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+</rangeDef>
+</listOfRanges>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
-<identifier id="31681B12-8C8F-EDAD-E8CE-9DEB392F639C" name="TRAINING PK">
+<identifier id="FD9632A6-C0E9-036E-2E59-3C5F17BD4D5E" name="TRAINING PK">
 <createdBy>ahdark</createdBy>
-<createdTime>2026-09-11 08:31:37 UTC</createdTime>
+<createdTime>2026-09-11 09:07:08 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>5E0A15E3-FEC3-A1D2-00B6-221CAC1212B4</attributeRef>
+<attributeRef>1C3EA902-D86C-A9EC-461E-EBA2CAB65598</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

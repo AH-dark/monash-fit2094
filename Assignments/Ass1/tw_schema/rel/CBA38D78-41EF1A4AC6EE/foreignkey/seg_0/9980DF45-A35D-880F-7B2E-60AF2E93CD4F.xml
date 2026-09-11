@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="9980DF45-A35D-880F-7B2E-60AF2E93CD4F" containerWithKeyObject="CC31B057-4ADB-4E14-CE4C-D3B13FEDA411" localFKIndex="FF798845-5055-8060-81A2-B249894EF742" name="OFFICIAL_COUNTRY_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>56C7506B-0BE1-7CF9-6328-AB4548B93658</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<referredTableLongName>COUNTRY</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>9290FE2F-2102-D457-1E88-F412E0660ACC</referredTableID>
+<keyObject>A020ABE2-01B7-6BCC-924F-1B46BFFB5C21</keyObject>
+<referredKeyID>A020ABE2-01B7-6BCC-924F-1B46BFFB5C21</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>country_code</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

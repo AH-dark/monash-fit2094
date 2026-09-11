@@ -1,0 +1,77 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="FBFB4914-8314-6DFD-1B24-D545D3B575D6" name="LOCATION">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>AC209210-C98F-EFA3-EB77-D9B59CDE4D3B</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="location_id" id="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a pickup or drop-off location.]]></commentInRDBMS>
+<generatorID>886FC868-293A-85EE-F5B6-DF595EF9C5B8</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="location_name" id="9AF1557E-1479-ADDB-6CD5-10D78892A0F3">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Name of the location.]]></commentInRDBMS>
+<generatorID>75131D27-F9C1-0B05-F9BE-0D60B68EED03</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="location_type" id="37097CEC-8486-B5B6-57C7-8A50561752A4">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Type or category of the location.]]></commentInRDBMS>
+<generatorID>18B65BA3-8DAD-9483-196D-0F5A5C2B3337</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="location_address" id="172C7851-E986-03AA-F084-2C7A8843A458">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Complete address of the location stored as a single value.]]></commentInRDBMS>
+<generatorID>DF977497-87E7-59DA-0466-DDECA7F606BC</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="10D27E5C-8725-2691-E826-5302A9F18E4D" name="LOCATION_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>F925BD03-C410-FE94-6D26-572DB37B2342</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E5FAD08E-2AF7-8C9A-F4C0-9425E9A02132"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

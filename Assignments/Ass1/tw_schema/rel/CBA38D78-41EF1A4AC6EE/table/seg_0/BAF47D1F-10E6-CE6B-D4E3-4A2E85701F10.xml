@@ -1,0 +1,83 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="BAF47D1F-10E6-CE6B-D4E3-4A2E85701F10" name="DRIVER_LANGUAGE">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>CE77900A-A094-5684-B088-FD47B88AD369</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="driver_id" id="9AE8D2A1-F809-8185-4259-82960BF2DC8D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
+<generatorID>E1C04F17-AC93-ED41-8DDF-E3D635BB3AA9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A6522660-B085-7E3C-8791-1A650B018B1E" referredColumn="9DC70A2A-2903-E8D8-A9C9-A57F3E540393"/>
+</associations>
+</Column>
+<Column name="language_code" id="08C63255-79A9-C59C-C64E-0BACAA9C82F1">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[ISO 639-1 two-character code uniquely identifying a language.]]></commentInRDBMS>
+<generatorID>997A7157-87E6-6C6D-BD14-D3D235D74F6C</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>2</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="931C401C-9B8A-5575-22A3-4A19B00D2122" referredColumn="3C210F0B-EB69-C500-7928-7D697613F7D3"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="8A826C89-2FC2-A3A8-C5EB-CF04033D60CD" name="DRIVER_LANGUAGE_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>BF5EADD9-C5CF-8CD4-1DE4-F4E1AD9DB971</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9AE8D2A1-F809-8185-4259-82960BF2DC8D"/>
+<colUsage columnID="08C63255-79A9-C59C-C64E-0BACAA9C82F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="75130D6D-7825-1BE5-3908-F42C950EA31B" name="DRIVER_LANGUAGE_DRIVER_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>F7CE1AEF-91C9-9798-C31E-7DE3143E915D</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9AE8D2A1-F809-8185-4259-82960BF2DC8D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8714C6D4-C5E4-2A28-7643-60DEBFC3B4FF" name="DRIVER_LANGUAGE_LANGUAGE_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>2E30268F-A909-1325-A294-C2AA069423B9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="08C63255-79A9-C59C-C64E-0BACAA9C82F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

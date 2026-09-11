@@ -1,0 +1,133 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4BCD43D8-165B-1907-9F25-93027E52FB3F" name="DRIVER">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>F15E771B-7AED-142E-8190-2A593240C4C7</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="driver_id" id="9DC70A2A-2903-E8D8-A9C9-A57F3E540393">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
+<generatorID>CBEE47FD-9C82-810E-8090-AF6F59ACC020</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_first_name" id="9EC96BA9-0CF3-2672-0FE8-D9C254565A7E">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[First name of the driver.]]></commentInRDBMS>
+<generatorID>44F05799-A4F9-AAC7-DE11-2B22F5F2B454</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_last_name" id="B8332812-145C-258B-05C8-62278B155AB5">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Last name of the driver.]]></commentInRDBMS>
+<generatorID>C380906C-FDAA-2CA0-645C-9DF284A1EC2A</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_licence_no" id="958A6D44-7349-E442-F824-F19A07A4C63E">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Sixteen-character UK driving licence number held by the driver.]]></commentInRDBMS>
+<generatorID>1AA770FF-9869-86DC-DAA1-8E3A5F3F35F8</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>16</dataTypeSize>
+<ownDataTypeParameters>16,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_dob" id="0E23B418-F6FE-A4BD-0F87-061D3D94979D">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Date of birth of the driver.]]></commentInRDBMS>
+<generatorID>698F913D-7304-B4C6-A0A4-7A671BD52B87</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_suspended" id="16BDEDDC-B06F-5056-0605-971BBD4E8751">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Indicates whether the driver is currently suspended from driving TW vehicles.]]></commentInRDBMS>
+<generatorID>E2C4CAA2-E40C-E7E3-70A6-B26D42670364</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<constraintName>ck_driver_suspended</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="N" description=""/>
+<valueDef value="Y" description=""/>
+</listOfValues>
+<defaultValue>N</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_training_count" id="4055FFC1-2C09-A266-42F4-66DCF461977F">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Total number of training module completions recorded for the driver since employment by TW.
+]]></commentInRDBMS>
+<generatorID>1BA815C7-4E08-DAE1-D38D-0A0C4FCD7E8E</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="580E437A-EA05-8711-8016-33328C1A8F22" name="DRIVER_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>7452E304-6920-1CFB-458E-78E579377668</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9DC70A2A-2903-E8D8-A9C9-A57F3E540393"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FA994CF8-7163-82A4-FC0B-E0CB60682BE9" name="DRIVER_driver_licence_no_UN">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>473453F6-03AB-46E4-1BFB-F96DE2714B72</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="958A6D44-7349-E442-F824-F19A07A4C63E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

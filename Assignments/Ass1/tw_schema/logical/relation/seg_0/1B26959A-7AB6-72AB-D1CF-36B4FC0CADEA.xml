@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="language_trip" directorySegmentName="seg_0" id="1B26959A-7AB6-72AB-D1CF-36B4FC0CADEA">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:57:09 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>5949498A-0DC0-6A19-EE45-C9F5F504AD1D</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>is preferred for</nameOnSource>
+<nameOnTarget>prefers</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6A1A6CD9-9995-8200-1098-48F3A0585D0D</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4E834E24-7DC2-550A-6AB9-A672E348A93F</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

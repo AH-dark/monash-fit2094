@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="931C401C-9B8A-5575-22A3-4A19B00D2122" containerWithKeyObject="BAF47D1F-10E6-CE6B-D4E3-4A2E85701F10" localFKIndex="8714C6D4-C5E4-2A28-7643-60DEBFC3B4FF" name="DRIVER_LANGUAGE_LANGUAGE_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>2E30268F-A909-1325-A294-C2AA069423B9</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<referredTableLongName>LANGUAGE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E049A7CC-D065-7DB7-DFC8-F643C6E7417D</referredTableID>
+<keyObject>FEE0497B-499F-0A39-D708-9DAF45CEEA9F</keyObject>
+<referredKeyID>FEE0497B-499F-0A39-D708-9DAF45CEEA9F</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>language_code</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="dropoff_location_trip" directorySegmentName="seg_0" id="E995CB1E-7C63-B719-F00E-FCCD538D872E">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:58:09 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>F925BD03-C410-FE94-6D26-572DB37B2342</sourcePk>
+<identifying>false</identifying>
+<nameOnSource> </nameOnSource>
+<nameOnTarget>drops off at</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>AC209210-C98F-EFA3-EB77-D9B59CDE4D3B</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4E834E24-7DC2-550A-6AB9-A672E348A93F</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

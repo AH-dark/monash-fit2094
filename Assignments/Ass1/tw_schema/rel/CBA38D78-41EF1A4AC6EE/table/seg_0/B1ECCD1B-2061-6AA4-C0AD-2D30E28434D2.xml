@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B1ECCD1B-2061-6AA4-C0AD-2D30E28434D2" name="DRIVER_TRAINING">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>54061561-B27E-D774-5C5F-95DF68939217</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="driver_training_id" id="9D4CD6F3-1212-720E-8ECF-41BC548017AF">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Surrogate identifier uniquely identifying a recorded driver training completion.]]></commentInRDBMS>
+<generatorID>59044295-B2AB-1152-5F52-D5E8015E5800</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_training_completion_date" id="0BB7FD6B-4268-7AF0-8F20-15CF0F712D56">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Date on which the driver successfully completed the training module.]]></commentInRDBMS>
+<generatorID>727EC83B-9E51-FA47-4ECD-CEBAB13F54A0</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="driver_id" id="234026EF-2440-1086-78CA-80EA72F3EF86">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identifier assigned to a TW driver.]]></commentInRDBMS>
+<generatorID>1100BCC2-5A36-CB36-43FB-4FCBFFF17E86</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="26D94CBB-298F-820F-12FD-3B01BFEC87A4" referredColumn="9DC70A2A-2903-E8D8-A9C9-A57F3E540393"/>
+</associations>
+</Column>
+<Column name="training_code" id="AB36CA19-5DFD-2CE7-4CB3-FE50BC676F16">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<commentInRDBMS><![CDATA[Code uniquely identifying a TW driver training module.]]></commentInRDBMS>
+<generatorID>AB9FC310-70DD-2F3B-96BA-E3B146C4AFA2</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="953E252D-9ADF-E8EC-36C0-632C236F424C" referredColumn="CD976C3F-AAEC-8A7A-06CF-856EAAFCAFF0"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="27A3357B-E9B4-1241-AC35-194A0BCE276E" name="DRIVER_TRAINING_PK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>00F329E4-03C0-5698-BFB2-6E5C9D20458A</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9D4CD6F3-1212-720E-8ECF-41BC548017AF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="86D4C94B-14D5-36DD-F2A8-408D6E4CD876" name="DRIVER_TRAINING_driver_id_training_code_driver_training_completion_date_UN">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>680A9914-4517-8BC1-D7DD-44C9DEEC26AF</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="234026EF-2440-1086-78CA-80EA72F3EF86"/>
+<colUsage columnID="AB36CA19-5DFD-2CE7-4CB3-FE50BC676F16"/>
+<colUsage columnID="0BB7FD6B-4268-7AF0-8F20-15CF0F712D56"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="F725FF44-A48A-C4F1-C23E-D02F5BCD3382" name="DRIVER_TRAINING_DRIVER_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>0AF67CA3-AA1E-9FF7-2F87-4264F3BEDFCE</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="234026EF-2440-1086-78CA-80EA72F3EF86"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0BF9320B-EA4D-FB05-78E5-6B4CAC922AC8" name="DRIVER_TRAINING_TRAINING_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>C1D268C8-0AFD-8B2D-1AA2-AA8A76652459</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AB36CA19-5DFD-2CE7-4CB3-FE50BC676F16"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

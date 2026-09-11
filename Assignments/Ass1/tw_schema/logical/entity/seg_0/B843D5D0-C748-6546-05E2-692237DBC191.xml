@@ -4,7 +4,7 @@
 <createdTime>2026-09-11 08:19:52 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -21,7 +21,7 @@
 <commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -35,13 +35,13 @@
 <commentInRDBMS><![CDATA[Name of the registered games official.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>10</dataTypeSize>
-<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="official_role" id="D9CBAC0E-919F-A35E-4A3B-99CB8ABF0C0F">
 <createdBy>ahdark</createdBy>
@@ -49,7 +49,7 @@
 <commentInRDBMS><![CDATA[Role performed by the official within their country's delegation.]]></commentInRDBMS>
 <ownerDesignName>tw_schema</ownerDesignName>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -57,14 +57,50 @@
 <dataTypeSize>50</dataTypeSize>
 <ownDataTypeParameters>50,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="official_country_code" id="DD732FBD-C7D0-D056-FDA6-EAA8F3457D25">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 08:45:15 UTC</createdTime>
+<commentInRDBMS><![CDATA[Three-letter CGF code uniquely identifying a competing country.]]></commentInRDBMS>
+<generatorID>56C7506B-0BE1-7CF9-6328-AB4548B93658</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
+</engineerTo>
+<referedAttribute>83019AEB-1011-0BF9-468F-A75565776B05</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>3</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<preferredAbbreviation>official_country_code</preferredAbbreviation>
+</Attribute>
+<Attribute name="official_chef_id" id="ED834F49-7B08-88D4-2509-B22B42F61438">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:11:07 UTC</createdTime>
+<commentInRDBMS><![CDATA[Unique identification number assigned to a registered games official.]]></commentInRDBMS>
+<generatorID>5C77FFAC-8990-4CA5-1378-651DFD6ECC66</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>1408062B-EA1B-567F-0FA7-53167DF3BAA2</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<preferredAbbreviation>official_chef_id</preferredAbbreviation>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="7C3CE8DC-F17F-13AB-0C00-FA25C1B4D836" name="OFFICIAL PK">
 <createdBy>ahdark</createdBy>
 <createdTime>2026-09-11 08:20:11 UTC</createdTime>
 <ownerDesignName>tw_schema</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+<item key="CBA38D78-4122-2567-7952-41EF1A4AC6EE" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="training_driver_training" directorySegmentName="seg_0" id="C1D268C8-0AFD-8B2D-1AA2-AA8A76652459">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:08:10 UTC</createdTime>
+<ownerDesignName>tw_schema</ownerDesignName>
+<engineerTo>
+<item key="7A1B881C-8A66-0BA0-72F3-D6B7C06C86BE" value="true"/>
+</engineerTo>
+<sourcePk>FD9632A6-C0E9-036E-2E59-3C5F17BD4D5E</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>is completed in</nameOnSource>
+<nameOnTarget>is completion of</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>E4CFC141-97EC-F2DC-E4A7-77CD81126B92</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>54061561-B27E-D774-5C5F-95DF68939217</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

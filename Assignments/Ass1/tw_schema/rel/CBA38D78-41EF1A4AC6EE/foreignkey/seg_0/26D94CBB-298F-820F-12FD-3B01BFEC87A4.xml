@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="26D94CBB-298F-820F-12FD-3B01BFEC87A4" containerWithKeyObject="B1ECCD1B-2061-6AA4-C0AD-2D30E28434D2" localFKIndex="F725FF44-A48A-C4F1-C23E-D02F5BCD3382" name="DRIVER_TRAINING_DRIVER_FK">
+<createdBy>ahdark</createdBy>
+<createdTime>2026-09-11 09:25:13 UTC</createdTime>
+<generatorID>0AF67CA3-AA1E-9FF7-2F87-4264F3BEDFCE</generatorID>
+<ownerDesignName>tw_schema</ownerDesignName>
+<referredTableLongName>DRIVER</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>4BCD43D8-165B-1907-9F25-93027E52FB3F</referredTableID>
+<keyObject>580E437A-EA05-8711-8016-33328C1A8F22</keyObject>
+<referredKeyID>580E437A-EA05-8711-8016-33328C1A8F22</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>driver_id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
