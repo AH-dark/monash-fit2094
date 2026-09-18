@@ -1,0 +1,361 @@
+SQL> 
+SQL> -- describe tables
+SQL> desc product;
+Name       Null?    Type         
+---------- -------- ------------ 
+PROD_NO    NOT NULL NUMBER(4)    
+PROD_NAME  NOT NULL VARCHAR2(50) 
+PROD_PRICE NOT NULL NUMBER(6,2)  
+PROD_STOCK NOT NULL NUMBER(3)    
+VENDOR_ID  NOT NULL NUMBER(3)    
+SQL> desc vendor;
+Name         Null?    Type         
+------------ -------- ------------ 
+VENDOR_ID    NOT NULL NUMBER(3)    
+VENDOR_NAME  NOT NULL VARCHAR2(50) 
+VENDOR_PHONE NOT NULL CHAR(10)     
+SQL> 
+SQL> -- run the at8_insert.sql to insert the data
+SQL> @at8_insert.sql
+SQL> /*
+SQL>Student ID: 36606936
+SQL>Student Name: Haoran Qin
+SQL>Last Modified: 18/09/2026
+SQL>*/
+SQL> 
+SQL> /*
+SQL>AI Used: Gemini 3.1 Pro
+SQL>
+SQL>Prompt Used:
+SQL>Using the provided Oracle VENDOR and PRODUCT schema, generate an at8_insert.sql
+SQL>file containing exactly 5 vendors and 10 products. Exactly 2 vendors must have
+SQL>no products, at least 2 products must have prod_stock greater than 10, and at
+SQL>least 3 products must have prod_stock less than 10. Ensure all primary key,
+SQL>unique and foreign key constraints are satisfied, use valid Oracle SQL, insert
+SQL>vendors before products, and include a COMMIT at the end.
+SQL>*/
+SQL> 
+SQL> -- Insert exactly five vendors.
+SQL> -- Vendors 4 and 5 intentionally have no products.
+SQL> 
+SQL> insert into vendor (
+  2     vendor_id,
+  3     vendor_name,
+  4     vendor_phone
+  5  ) values
+  6     ( 1,
+  7       'TechSource Australia',
+  8       '0412345678' );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into vendor (
+  2     vendor_id,
+  3     vendor_name,
+  4     vendor_phone
+  5  ) values
+  6     ( 2,
+  7       'Digital Supply Co',
+  8       '0423456789' );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into vendor (
+  2     vendor_id,
+  3     vendor_name,
+  4     vendor_phone
+  5  ) values
+  6     ( 3,
+  7       'Melbourne Components',
+  8       '0434567890' );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into vendor (
+  2     vendor_id,
+  3     vendor_name,
+  4     vendor_phone
+  5  ) values
+  6     ( 4,
+  7       'Future Hardware',
+  8       '0445678901' );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into vendor (
+  2     vendor_id,
+  3     vendor_name,
+  4     vendor_phone
+  5  ) values
+  6     ( 5,
+  7       'Network Solutions',
+  8       '0456789012' );
+
+1 row inserted.
+
+SQL> 
+SQL> 
+SQL> -- Insert exactly ten products.
+SQL> -- Products are supplied only by vendors 1, 2 and 3.
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1001,
+  9       'Wireless Keyboard',
+ 10       49.95,
+ 11       18,
+ 12       1 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1002,
+  9       'Wireless Mouse',
+ 10       29.95,
+ 11       7,
+ 12       1 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1003,
+  9       'USB-C Hub',
+ 10       59.50,
+ 11       5,
+ 12       1 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1004,
+  9       'Laptop Stand',
+ 10       39.90,
+ 11       14,
+ 12       1 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1005,
+  9       'Portable SSD 1TB',
+ 10       149.00,
+ 11       20,
+ 12       2 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1006,
+  9       'USB Flash Drive 128GB',
+ 10       24.95,
+ 11       6,
+ 12       2 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1007,
+  9       'Web Camera',
+ 10       79.00,
+ 11       11,
+ 12       2 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1008,
+  9       'Ethernet Adapter',
+ 10       34.50,
+ 11       4,
+ 12       3 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1009,
+  9       'Network Switch',
+ 10       129.95,
+ 11       9,
+ 12       3 );
+
+1 row inserted.
+
+SQL> 
+SQL> insert into product (
+  2     prod_no,
+  3     prod_name,
+  4     prod_price,
+  5     prod_stock,
+  6     vendor_id
+  7  ) values
+  8     ( 1010,
+  9       'WiFi Router',
+ 10       189.00,
+ 11       16,
+ 12       3 );
+
+1 row inserted.
+
+SQL> 
+SQL> commit;
+
+Commit complete.
+
+SQL> 
+SQL> -- show data inserted
+SQL> select * from vendor order by vendor_id;
+
+ VENDOR_ID VENDOR_NAME                                        VENDOR_PHO
+---------- -------------------------------------------------- ----------
+         1 TechSource Australia                               0412345678
+         2 Digital Supply Co                                  0423456789
+         3 Melbourne Components                               0434567890
+         4 Future Hardware                                    0445678901
+         5 Network Solutions                                  0456789012
+
+SQL> select * from product order by prod_no;
+
+   PROD_NO PROD_NAME                                          PROD_PRICE PROD_STOCK  VENDOR_ID
+---------- -------------------------------------------------- ---------- ---------- ----------
+      1001 Wireless Keyboard                                       49.95         18          1
+      1002 Wireless Mouse                                          29.95          7          1
+      1003 USB-C Hub                                                59.5          5          1
+      1004 Laptop Stand                                             39.9         14          1
+      1005 Portable SSD 1TB                                          149         20          2
+      1006 USB Flash Drive 128GB                                   24.95          6          2
+      1007 Web Camera                                                 79         11          2
+      1008 Ethernet Adapter                                         34.5          4          3
+      1009 Network Switch                                         129.95          9          3
+      1010 WiFi Router                                               189         16          3
+
+10 rows selected. 
+
+SQL> 
+SQL> -- Number of inserted data
+SQL> SELECT '1. VENDOR Rows (5 required): ' AS "Table Loaded",
+  2         COUNT(*)
+  3    FROM vendor
+  4  UNION
+  5  SELECT '2. PRODUCT Rows (10 required): ',
+  6         COUNT(*)
+  7    FROM product;
+
+Table Loaded                      COUNT(*)
+------------------------------- ----------
+1. VENDOR Rows (5 required):             5
+2. PRODUCT Rows (10 required):          10
+
+SQL> 
+SQL> -- Vendors without products (at least two)
+SQL> select 'Vendor without products' as vendor_details, vendor_id
+  2  from vendor where vendor_id not in (select vendor_id from product)
+  3  order by vendor_id;
+
+VENDOR_DETAILS           VENDOR_ID
+----------------------- ----------
+Vendor without products          4
+Vendor without products          5
+
+SQL> 
+SQL> -- Products with stock > 10 (at least two)
+SQL> SELECT PROD_NO,
+  2      PROD_NAME,
+  3      PROD_PRICE,
+  4      prod_stock
+  5   FROM PRODUCT
+  6   where prod_stock > 10
+  7      order by prod_stock;
+
+   PROD_NO PROD_NAME                                          PROD_PRICE PROD_STOCK
+---------- -------------------------------------------------- ---------- ----------
+      1007 Web Camera                                                 79         11
+      1004 Laptop Stand                                             39.9         14
+      1010 WiFi Router                                               189         16
+      1001 Wireless Keyboard                                       49.95         18
+      1005 Portable SSD 1TB                                          149         20
+
+SQL> 
+SQL> -- Products with stock < 10 (at least three)
+SQL> SELECT PROD_NO,
+  2      PROD_NAME,
+  3      PROD_PRICE,
+  4      prod_stock
+  5   FROM PRODUCT
+  6   where prod_stock < 10
+  7      order by prod_stock;
+
+   PROD_NO PROD_NAME                                          PROD_PRICE PROD_STOCK
+---------- -------------------------------------------------- ---------- ----------
+      1008 Ethernet Adapter                                         34.5          4
+      1003 USB-C Hub                                                59.5          5
+      1006 USB Flash Drive 128GB                                   24.95          6
+      1002 Wireless Mouse                                          29.95          7
+      1009 Network Switch                                         129.95          9
+
+SQL> 
+SQL> set echo OFF
