@@ -1,0 +1,37 @@
+SQL> 
+SQL> select ds.drone_id,
+  2         to_char(
+  3            ds.ds_date_serviced,
+  4            'dd-Mon-yyyy'
+  5         ) as date_serviced,
+  6         dt.dt_model,
+  7         e.emp_no
+  8         || ' '
+  9         || e.emp_fname
+ 10         || ' '
+ 11         || e.emp_lname
+ 12         || ' ('
+ 13         || e.emp_type
+ 14         || ')' as employee_details
+ 15    from drone.drone_service ds
+ 16    join drone.drone d
+ 17  on ds.drone_id = d.drone_id
+ 18    join drone.drone_type dt
+ 19  on d.dt_code = dt.dt_code
+ 20    join drone.employee e
+ 21  on ds.emp_no = e.emp_no
+ 22   where ds.ds_date_serviced >= to_date('01/Mar/2021','dd/Mon/yyyy')
+ 23     and ds.ds_date_serviced < to_date('01/Apr/2021','dd/Mon/yyyy')
+ 24   order by ds.ds_date_serviced desc,
+ 25            ds.drone_id;
+
+  DRONE_ID DATE_SERVICED        DT_MODEL                                           EMPLOYEE_DETAILS                                                                                
+---------- -------------------- -------------------------------------------------- ------------------------------------------------------------------------------------------------
+       102 29-Mar-2021          DJI Spark                                          8 Kajus Tran (C)                                                                                
+       101 19-Mar-2021          DJI Mavic Air 2 Flymore Combo                      3 Jozef Snow (F)                                                                                
+       103 11-Mar-2021          DJI Inspire 2                                      3 Jozef Snow (F)                                                                                
+       103 05-Mar-2021          DJI Inspire 2                                      8 Kajus Tran (C)                                                                                
+       103 03-Mar-2021          DJI Inspire 2                                      8 Kajus Tran (C)                                                                                
+
+SQL> 
+SQL> SPOOL OFF
