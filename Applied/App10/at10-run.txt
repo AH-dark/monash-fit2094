@@ -1,0 +1,40 @@
+SQL> 
+SQL> select d.drone_id,
+  2         t.dt_model,
+  3         to_char(
+  4            d.drone_pur_date,
+  5            'FMDD FMMonth YYYY',
+  6            'NLS_DATE_LANGUAGE=ENGLISH'
+  7         ) as purchase_date,
+  8         count(*) as service_count
+  9    from drone.drone d
+ 10    join drone.drone_type t
+ 11  on d.dt_code = t.dt_code
+ 12    join drone.drone_service s
+ 13  on d.drone_id = s.drone_id
+ 14   where t.dt_model <> 'DJI Inspire 2'
+ 15   group by d.drone_id,
+ 16            t.dt_model,
+ 17            d.drone_pur_date
+ 18  having count(*) > (
+ 19     select avg(service_count)
+ 20       from (
+ 21        select count(*) as service_count
+ 22          from drone.drone_service
+ 23         group by drone_id
+ 24     )
+ 25  )
+ 26   order by t.dt_model,
+ 27            d.drone_id;
+
+Drone ID Drone Model               Purchase Date        Number of Services
+-------- ------------------------- -------------------- ------------------
+     101 DJI Mavic Air 2 Flymore C 13 January   2021                     3
+         ombo                                                             
+
+     118 SwellPro Spry             1 April     2021                      4
+
+2 rows selected. 
+
+SQL> 
+SQL> SPOOL OFF
