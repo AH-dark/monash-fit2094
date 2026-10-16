@@ -1,0 +1,77 @@
+SQL>
+SQL> COLUMN cust_id FORMAT A7
+SQL> COLUMN customer_name FORMAT A50
+SQL> COLUMN courses_completed FORMAT A17
+SQL> COLUMN rentals_completed FORMAT A17
+SQL> COLUMN percent_all_rentals FORMAT A19
+SQL>
+SQL> select to_char(
+  2     c.cust_id,
+  3     'FM9999990'
+  4  ) as cust_id,
+  5         upper(c.cust_fname)
+  6         || ', '
+  7         || c.cust_lname as customer_name,
+  8         -- Count each training record once, even when it has multiple rentals.
+  9         to_char(
+ 10            count(distinct ct.ct_id),
+ 11            'FM9999990'
+ 12         ) as courses_completed,
+ 13         to_char(
+ 14            count(r.rent_no),
+ 15            'FM9999990'
+ 16         ) as rentals_completed,
+ 17         lpad(
+ 18            to_char(
+ 19               nvl(
+ 20                  count(r.rent_no) * 100 / nullif(
+ 21                     (
+ 22                        select count(*)
+ 23                          from drone.rental
+ 24                         where rent_in_dt is not null
+ 25                     ),
+ 26                     0
+ 27                  ),
+ 28                  0
+ 29               ),
+ 30               'FM990.0'
+ 31            )
+ 32            || '%',
+ 33            19
+ 34         ) as percent_all_rentals
+ 35    from drone.customer c
+ 36    join drone.cust_train ct
+ 37  on c.cust_id = ct.cust_id
+ 38    left join drone.rental r
+ 39  on ct.ct_id = r.ct_id
+ 40     and r.rent_in_dt is not null
+ 41   group by c.cust_id,
+ 42            c.cust_fname,
+ 43            c.cust_lname
+ 44   order by c.cust_id;
+
+CUST_ID    CUSTOMER_NAME           COURSES_COMPLETED    RENTALS_COMPLETED    PERCENT_ALL_RENTALS
+__________ _______________________ ____________________ ____________________ ______________________
+1          MANOLO, Waren           1                    2                                   9.1%
+2          LENNARD, Dudgeon        1                    1                                   4.5%
+3          CHRISTIANA, Brightey    1                    1                                   4.5%
+4          RAYCHEL, Roussel        1                    1                                   4.5%
+5          JAMILL, Flannery        2                    1                                   4.5%
+6          SERENE, Pabst           2                    1                                   4.5%
+7          GANNON, Brenneke        1                    1                                   4.5%
+8          ROBBYN, Lintall         1                    2                                   9.1%
+9          TOWNSEND, Dunlap        4                    4                                  18.2%
+10         BUDDY, Juden            1                    1                                   4.5%
+11         NORRIE, Severy          1                    1                                   4.5%
+12         BEVERIE, Huntriss       1                    1                                   4.5%
+13         TREV, Gravie            1                    0                                   0.0%
+14         GWYNNE, Reder           1                    1                                   4.5%
+15         FARLY, Harcombe         1                    1                                   4.5%
+16         ALINE, Harewood         1                    1                                   4.5%
+17         MURIEL, Zambonini       1                    1                                   4.5%
+18         EMORY, Sisley           1                    1                                   4.5%
+
+18 rows selected.
+
+SQL>
+SQL> SPOOL OFF
