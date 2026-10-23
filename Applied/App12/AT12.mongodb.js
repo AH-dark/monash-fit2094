@@ -33,18 +33,18 @@ db.at_dronerent.find();
 //type manufacturer, cost per hour and carrying capacity in your output.
 
 db.at_dronerent.find(
-    {
-        "type.manufacturer": "DJI Da-Jiang Innovations",
-        "carrying_capacity": { "$lt": 4 }
-    },
-    {
-        "_id": 0,
-        "drone_id": 1,
-        "type.model": 1,
-        "type.manufacturer": 1,
-        "cost_per_hour": 1,
-        "carrying_capacity": 1
-    }
+  {
+    "type.manufacturer": "DJI Da-Jiang Innovations",
+    carrying_capacity: { $lt: 4 },
+  },
+  {
+    _id: 0,
+    drone_id: 1,
+    "type.model": 1,
+    "type.manufacturer": 1,
+    cost_per_hour: 1,
+    carrying_capacity: 1,
+  },
 );
 
 // End script - DO NOT REMOVE
