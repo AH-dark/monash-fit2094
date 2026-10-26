@@ -60,3 +60,91 @@ select cont_waste_id,
           cont_waste_id;
 
 --4(b)
+
+-- Optional reset for a development rerun only; keep disabled on live data.
+-- drop table bin_audit cascade constraints purge;
+
+create table bin_audit (
+   auth_name        varchar2(80) not null,
+   wt_id            char(2) not null,
+   bt_size          number(3) not null,
+   ba_bin_count     number(10) not null,
+   ba_replace_count number(10) not null,
+   constraint bin_audit_pk primary key ( auth_name,
+                                         wt_id,
+                                         bt_size ),
+   constraint authority_bin_audit_fk foreign key ( auth_name )
+      references authority ( auth_name ),
+   constraint bin_type_bin_audit_fk
+      foreign key ( wt_id,
+                    bt_size )
+         references bin_type ( wt_id,
+                               bt_size ),
+   constraint chk_ba_bin_count check ( ba_bin_count >= 0 ),
+   constraint chk_ba_replace_count check ( ba_replace_count >= 0 )
+);
+
+comment on column bin_audit.auth_name is
+   'Name of the authority in which the bins are assigned to properties';
+
+comment on column bin_audit.wt_id is
+   'Waste type component of the bin type';
+
+comment on column bin_audit.bt_size is
+   'Capacity in litres component of the bin type';
+
+comment on column bin_audit.ba_bin_count is
+   'Number of supplied bins excluding replacement bins, including originals later replaced';
+
+comment on column bin_audit.ba_replace_count is
+   'Number of supplied replacement bins with a previous bin reference';
+
+-- Snapshot of existing supplies, including historical bins. A replacement
+-- is the NEW bin with PREV_BIN_ID, not the old bin that it replaced.
+-- The inner join includes only bin types actually used in each authority.
+insert into bin_audit (
+   auth_name,
+   wt_id,
+   bt_size,
+   ba_bin_count,
+   ba_replace_count
+)
+   select p.auth_name,
+          b.wt_id,
+          b.bt_size,
+          sum(
+             case
+                when b.prev_bin_id is null then
+                   1
+                else
+                   0
+             end
+          ),
+          sum(
+             case
+                when b.prev_bin_id is not null then
+                   1
+                else
+                   0
+             end
+          )
+     from property p
+     join bin b
+   on b.prop_id = p.prop_id
+    group by p.auth_name,
+             b.wt_id,
+             b.bt_size;
+
+commit;
+
+desc bin_audit;
+
+select auth_name,
+       wt_id,
+       bt_size,
+       ba_bin_count,
+       ba_replace_count
+  from bin_audit
+ order by auth_name,
+          wt_id,
+          bt_size;
