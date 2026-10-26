@@ -162,5 +162,69 @@ commit;
 
 --3(d)
 
+-- Use the scheduled collection's composite key, not a hardcoded contract ID.
+-- No waste was collected on the overweight attempt, so its weight is NULL.
+insert into bin_collect (
+   bin_id,
+   collect_date,
+   bc_kgs,
+   bc_overweight,
+   cont_waste_id
+)
+   select b.bin_id,
+          c.collect_date,
+          null,
+          'Y',
+          c.cont_waste_id
+     from bin b
+     join property p
+   on p.prop_id = b.prop_id
+     join waste_type w
+   on w.wt_id = b.wt_id
+     join contract ct
+   on ct.auth_name = p.auth_name
+     join contract_waste cw
+   on cw.contract_no = ct.contract_no
+      and cw.wt_id = b.wt_id
+     join collection c
+   on c.cont_waste_id = cw.cont_waste_id
+    where p.prop_address = '42 Jasmine St, Carlton'
+      and p.auth_name = 'City of Melbourne'
+      and lower(w.wt_description) = 'landfill'
+      and c.collect_date = to_date('12-10-2026','DD-MM-YYYY')
+      and c.collect_date between ct.contract_start and ct.contract_end;
+
+-- Calculate the next date in SQL; 18.5 kg is an invented successful weight.
+insert into bin_collect (
+   bin_id,
+   collect_date,
+   bc_kgs,
+   bc_overweight,
+   cont_waste_id
+)
+   select b.bin_id,
+          c.collect_date,
+          18.5,
+          'N',
+          c.cont_waste_id
+     from bin b
+     join property p
+   on p.prop_id = b.prop_id
+     join waste_type w
+   on w.wt_id = b.wt_id
+     join contract ct
+   on ct.auth_name = p.auth_name
+     join contract_waste cw
+   on cw.contract_no = ct.contract_no
+      and cw.wt_id = b.wt_id
+     join collection c
+   on c.cont_waste_id = cw.cont_waste_id
+    where p.prop_address = '42 Jasmine St, Carlton'
+      and p.auth_name = 'City of Melbourne'
+      and lower(w.wt_description) = 'landfill'
+      and c.collect_date = to_date('12-10-2026','DD-MM-YYYY') + 7
+      and c.collect_date between ct.contract_start and ct.contract_end;
+
+commit;
 
 --3(e)
