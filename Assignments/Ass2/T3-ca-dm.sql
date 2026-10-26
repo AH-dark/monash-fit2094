@@ -11,6 +11,12 @@
 
 --3(a)
 
+-- DDL commits implicitly; create both sequences before the DML transactions.
+drop sequence property_seq;
+create sequence property_seq start with 500 increment by 1;
+
+drop sequence bin_seq;
+create sequence bin_seq start with 500 increment by 1;
 
 --3(b)
 
@@ -22,4 +28,3 @@
 
 
 --3(e)
-
