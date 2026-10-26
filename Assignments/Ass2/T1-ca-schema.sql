@@ -24,7 +24,51 @@ drop table property cascade constraints purge;
 
 -- BIN
 
+create table bin (
+   bin_id             number(8) not null,
+   bin_rfid           char(24) not null,
+   bin_supply_date    date not null,
+   bin_replace_reason char(1),
+   prop_id            number(6) not null,
+   wt_id              char(2) not null,
+   bt_size            number(3) not null,
+   prev_bin_id        number(8)
+);
 
+comment on column bin.bin_id is
+   'Unique identifier for a bin (surrogate key)';
+
+comment on column bin.bin_rfid is
+   'Unique 24-character hexadecimal RFID code identifying a bin';
+
+comment on column bin.bin_supply_date is
+   'Date the bin was supplied to the property';
+
+comment on column bin.bin_replace_reason is
+   'Replacement reason: D = damaged by owner, F = bin failure, P = damaged during pickup, S = stolen';
+
+comment on column bin.prop_id is
+   'Identifier of the property to which the bin is supplied';
+
+comment on column bin.wt_id is
+   'Identifier of the waste type accepted by the bin';
+
+comment on column bin.bt_size is
+   'Size of the bin in litres';
+
+comment on column bin.prev_bin_id is
+   'Identifier of the previous bin replaced by this bin';
+
+alter table bin add constraint bin_pk primary key ( bin_id );
+
+alter table bin add constraint bin_nk unique ( bin_rfid );
+
+alter table bin
+   add constraint chk_bin_replace_reason
+      check ( bin_replace_reason in ( 'D',
+                                      'F',
+                                      'P',
+                                      'S' ) );
 
 -- BIN_COLLECT
 
