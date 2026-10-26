@@ -228,3 +228,35 @@ insert into bin_collect (
 commit;
 
 --3(e)
+
+-- Remove dependent pickup history first, if any exists for these glass bins.
+-- The unrecorded 15 October attempt must not be inserted.
+delete from bin_collect
+ where bin_id in (
+   select b.bin_id
+     from bin b
+     join property p
+   on p.prop_id = b.prop_id
+     join waste_type w
+   on w.wt_id = b.wt_id
+    where p.prop_address = '42 Jasmine St, Carlton'
+      and p.auth_name = 'City of Melbourne'
+      and lower(w.wt_description) = 'glass (jars and bottles) recycle'
+);
+
+-- Delete old and replacement bins together. No self-reference survives
+-- this statement, so the immediate self-referencing FK remains satisfied.
+delete from bin
+ where prop_id = (
+      select prop_id
+        from property
+       where prop_address = '42 Jasmine St, Carlton'
+         and auth_name = 'City of Melbourne'
+   )
+   and wt_id = (
+   select wt_id
+     from waste_type
+    where lower(wt_description) = 'glass (jars and bottles) recycle'
+);
+
+commit;
