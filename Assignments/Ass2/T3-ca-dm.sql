@@ -20,6 +20,111 @@ create sequence bin_seq start with 500 increment by 1;
 
 --3(b)
 
+-- The property and all four supplied bins form one transaction.
+insert into property (
+   prop_id,
+   prop_address,
+   auth_name
+) values
+   ( property_seq.nextval,
+     '42 Jasmine St, Carlton',
+     'City of Melbourne' );
+
+-- CURRVAL refers to the property created in this session.
+-- RFID values are invented 24-character hexadecimal tags.
+insert into bin (
+   bin_id,
+   bin_rfid,
+   bin_supply_date,
+   bin_replace_reason,
+   prop_id,
+   wt_id,
+   bt_size,
+   prev_bin_id
+) values
+   ( bin_seq.nextval,
+     'CA2026B00000000000000001',
+     to_date('05-10-2026','DD-MM-YYYY'),
+     null,
+     property_seq.currval,
+     (
+        select wt_id
+          from waste_type
+         where lower(wt_description) = 'green waste'
+     ),
+     100,
+     null );
+
+insert into bin (
+   bin_id,
+   bin_rfid,
+   bin_supply_date,
+   bin_replace_reason,
+   prop_id,
+   wt_id,
+   bt_size,
+   prev_bin_id
+) values
+   ( bin_seq.nextval,
+     'CA2026B00000000000000002',
+     to_date('05-10-2026','DD-MM-YYYY'),
+     null,
+     property_seq.currval,
+     (
+        select wt_id
+          from waste_type
+         where lower(wt_description) = 'landfill'
+     ),
+     100,
+     null );
+
+insert into bin (
+   bin_id,
+   bin_rfid,
+   bin_supply_date,
+   bin_replace_reason,
+   prop_id,
+   wt_id,
+   bt_size,
+   prev_bin_id
+) values
+   ( bin_seq.nextval,
+     'CA2026B00000000000000003',
+     to_date('05-10-2026','DD-MM-YYYY'),
+     null,
+     property_seq.currval,
+     (
+        select wt_id
+          from waste_type
+         where lower(wt_description) = 'glass (jars and bottles) recycle'
+     ),
+     240,
+     null );
+
+insert into bin (
+   bin_id,
+   bin_rfid,
+   bin_supply_date,
+   bin_replace_reason,
+   prop_id,
+   wt_id,
+   bt_size,
+   prev_bin_id
+) values
+   ( bin_seq.nextval,
+     'CA2026B00000000000000004',
+     to_date('05-10-2026','DD-MM-YYYY'),
+     null,
+     property_seq.currval,
+     (
+        select wt_id
+          from waste_type
+         where lower(wt_description) = 'general recycle'
+     ),
+     240,
+     null );
+
+commit;
 
 --3(c)
 
