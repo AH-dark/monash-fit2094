@@ -104,5 +104,60 @@ alter table bin_collect
 
 -- PROPERTY
 
+create table property (
+   prop_id      number(6) not null,
+   prop_address varchar2(50) not null,
+   auth_name    varchar2(80) not null
+);
+
+comment on column property.prop_id is
+   'Unique identifier for a property';
+
+comment on column property.prop_address is
+   'Property address including street number, street name and suburb';
+
+comment on column property.auth_name is
+   'Name of the local authority in which the property is located';
+
+alter table property add constraint property_pk primary key ( prop_id );
+
+-- A property address is unique within its local authority.
+alter table property add constraint property_nk unique ( prop_address,
+                                                         auth_name );
+
+
+-- Add all missing FK Constraints below here
+
+-- BIN references its property, bin type and optional previous bin.
+alter table bin
+   add constraint property_bin_fk foreign key ( prop_id )
+      references property ( prop_id );
+
+alter table bin
+   add constraint bin_type_bin_fk
+      foreign key ( wt_id,
+                    bt_size )
+         references bin_type ( wt_id,
+                               bt_size );
+
+alter table bin
+   add constraint bin_bin_fk foreign key ( prev_bin_id )
+      references bin ( bin_id );
+
+-- Each bin pickup belongs to a bin and a scheduled collection.
+alter table bin_collect
+   add constraint bin_bin_collect_fk foreign key ( bin_id )
+      references bin ( bin_id );
+
+alter table bin_collect
+   add constraint collection_bin_collect_fk
+      foreign key ( collect_date,
+                    cont_waste_id )
+         references collection ( collect_date,
+                                 cont_waste_id );
+
+alter table property
+   add constraint authority_property_fk foreign key ( auth_name )
+      references authority ( auth_name );
 
 -- Add all missing FK Constraints below here
