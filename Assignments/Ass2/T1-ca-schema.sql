@@ -72,7 +72,35 @@ alter table bin
 
 -- BIN_COLLECT
 
+create table bin_collect (
+   bin_id        number(8) not null,
+   collect_date  date not null,
+   bc_kgs        number(3,1),
+   bc_overweight char(1) not null,
+   cont_waste_id number(4) not null
+);
 
+comment on column bin_collect.bin_id is
+   'Identifier of the bin involved in this pickup';
+
+comment on column bin_collect.collect_date is
+   'Date of the scheduled collection';
+
+comment on column bin_collect.bc_kgs is
+   'Number of kilograms of waste collected in this pickup';
+
+comment on column bin_collect.bc_overweight is
+   'Whether the bin is overweight: Y = yes (not collected), N = no';
+
+comment on column bin_collect.cont_waste_id is
+   'Identifier of the contract waste associated with this collection';
+
+alter table bin_collect add constraint bin_collect_pk primary key ( bin_id,
+                                                                    collect_date );
+
+alter table bin_collect
+   add constraint chk_bc_overweight check ( bc_overweight in ( 'Y',
+                                                               'N' ) );
 
 -- PROPERTY
 
